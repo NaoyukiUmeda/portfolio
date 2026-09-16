@@ -92,14 +92,36 @@
       // D-2: ARIA の選択状態を同期する
       if (t.hasAttribute('role') || t.hasAttribute('aria-selected')) {
         t.setAttribute('aria-selected', on ? 'true' : 'false');
+        // roving tabindex: 選択中のタブだけが Tab 順に入る
+        t.setAttribute('tabindex', on ? '0' : '-1');
       }
     });
     panels.forEach(function (p) { p.classList.toggle('active', p.dataset.panel === name); });
     return true;
   }
 
-  tabs.forEach(function (tab) {
+  // 矢印キー / Home / End でタブを移動する（WAI-ARIA APG の自動アクティベーション方式）
+  function moveTab(index) {
+    var list = Array.prototype.slice.call(tabs);
+    if (!list.length) return;
+    var i = (index + list.length) % list.length; // 端で循環
+    var next = list[i];
+    if (!next) return;
+    activateTab(next.dataset.tab);
+    focusEl(next);
+  }
+
+  tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function () { activateTab(tab.dataset.tab); });
+    tab.addEventListener('keydown', function (e) {
+      // 水平タブなので ArrowUp / ArrowDown は扱わない（ページスクロールを妨げない）
+      if (e.key === 'ArrowRight') moveTab(i + 1);
+      else if (e.key === 'ArrowLeft') moveTab(i - 1);
+      else if (e.key === 'Home') moveTab(0);
+      else if (e.key === 'End') moveTab(tabs.length - 1);
+      else return; // 扱わないキーでは preventDefault しない
+      e.preventDefault();
+    });
   });
 
   /* ------------------------------------------------------------------

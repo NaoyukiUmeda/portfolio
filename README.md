@@ -35,6 +35,11 @@
 - ドロワー・モーダル・ライトボックスは開いている間 Tab がその中で循環する（フォーカストラップ）
 - ドロワー展開中は `<body>` に `.drawer-open` が付き、CSS 側でヘッダーのロゴと CTA を無効化する
 - Works のタブは `role="tablist"` / `role="tab"` / `aria-selected`、パネルは `role="tabpanel"`。切替時に JS が `aria-selected` を同期する
+- タブは WAI-ARIA APG の tabs パターンに沿ったキーボード操作に対応する（自動アクティベーション方式）。
+  **ArrowRight / ArrowLeft** で隣のタブへ移動し、端では循環。**Home / End** で先頭・末尾へ。
+  移動先はその場で選択され `focus()` される。**roving tabindex**（選択中だけ `tabindex="0"`、他は `-1`）は
+  `activateTab()` が `aria-selected` と同時に同期するので、クリックで切り替えたあとも保たれる。
+  水平タブのため ArrowUp / ArrowDown は扱わず、`preventDefault()` も扱うキーのときだけ呼ぶ（ページスクロールを妨げない）
 - モーダル・ライトボックスは `role="dialog"` / `aria-modal="true"`。開いたら閉じるボタンへフォーカスし、閉じたら起点要素へ戻す
 - 560px 以下ではナビがドロワーに切り替わり、キーボードだけで各セクションへ到達できる
 
@@ -45,10 +50,10 @@
 | # | セクション | ID / クラス | 内容 |
 |---|---|---|---|
 | 1 | Nav | `header#globalNav.global-nav` | 固定ヘッダー。スクロール 50px 超で `.scrolled`。560px 以下は `button#navToggle` + `div#navDrawer` のドロワー |
-| 2 | Hero | `section#hero.hero` | 5領域（MUSIC / VIDEO / PHOTO / WEB / CODE）の巨大リスト。hover / focus で背景切替、クリックで Works の該当タブへ |
+| 2 | Hero | `section#hero.hero` | 5領域（VIDEO / WEB / PHOTO / MUSIC / CODE）のリスト。5行は同一サイズではなく優先順位に応じた階層を持つ。hover / focus で背景切替、クリックで Works の該当タブへ |
 | 3 | Marquee | `div.marquee` | クライアント名の横流れティッカー |
 | 4 | **Capabilities** | `section#strength.section.strength` | **中心となるセクション**（表示ラベルは Capabilities、ID とクラスは `strength` のまま） |
-| 5 | Works | `section#works.section.works` | Video / Photo / Web / Music のタブ切替 |
+| 5 | Works | `section#works.section.works` | Video / Web / Photo / Music のタブ切替（初期表示は Video） |
 | 6 | About | `section#about.section.about` | プロフィール + services |
 | 7 | Contact | `section#contact.section.contact` | Instagram DM への導線 |
 | 8 | Footer | `footer.footer` | コピーライト / 領域の並び |
@@ -57,17 +62,43 @@
 
 ---
 
+## 情報設計の優先順位
+
+**VIDEO → WEB → PHOTO → MUSIC → CODE**
+
+ファーストビューから Works までで「映像と Web が主要領域」と分かる並びにする。
+写真・音楽・開発は削除せず、順序で重みを示す。
+
+反映箇所:
+
+| 箇所 | 反映内容 |
+|---|---|
+| Hero `#craftList` | `li.craft-line` を VIDEO / WEB / PHOTO / MUSIC / CODE の順に並べ、`.craft-idx` を `01`〜`05` に振り直す。`data-key` と `data-target-tab` は各領域に紐づいたまま移動する |
+| Hero のタイポ階層 | 5行を同じ大きさで並べず、**主要領域である VIDEO と WEB の2行を大きく**し、順位を文字サイズでも示す。あわせて Hero 全体をファーストビューに収め、デスクトップで `h1.hero-claim` が画面外に出ないようにする |
+| `h1.hero-claim` | `映像・Web・写真・音楽・開発。` の順で列挙 |
+| Works のタブ / パネル | Video / Web / Photo / Music の順。`<i>` の番号は `01`〜`04`。`id` ↔ `data-tab` ↔ `aria-controls` ↔ `data-panel` の対応は不変（`tab-video` ↔ `panel-video`）。初期表示が Video なのも変更なし |
+| Capabilities `.strength-item` | 映像制作 → Webデザインと実装 → Web開発とプロジェクト推進 → 写真と音楽 |
+| Footer `.f-right` | `Video · Web · Photo · Music · Code` |
+
+JS は並び順に依存しない（タブは `data-tab` 名、背景は `data-key`、リンクは `data-target-tab` で解決する）ため、
+並べ替えでコードを変更する必要はない。
+
+---
+
 ## Capabilities セクション（`#strength`）
 
-Hero 直後に置く中心のセクション。音楽・映像・写真・Web・開発の5領域を、
+Hero 直後に置く中心のセクション。映像・Web・写真・音楽・開発を、
 企画から実装まで一人で手がけていることを、事実だけで並べる。
 自己評価や優位性の主張は文言に置かず、レイアウトとスケールで扱いの大きさを示す。
 
 構成:
 
 - `div.section-head` — セクション番号 `01 / Capabilities` + タイトル + リード
-- `div.strength-list` — `article.strength-item` ×4（番号 `s-num` + `h3` + `p` の1カラム）
-- `div.chain` — 工程フロー（企画 → 音楽 → 撮影 → 編集 → デザイン → 実装 → 運用）
+- `div.strength-list` — `article.strength-item` ×4（番号 `s-num` + `h3` + `p` + `p.s-skills` の1カラム）。
+  `.s-skills` は「・」区切りの1行テキスト。チップ（`ul`/`li`）にはしない（枠付きチップ18個が
+  「うるさい」と指摘されて削除した経緯があるため）
+- `div.chain` — 工程フロー2行。`End-to-End`（企画 → 音楽 → 撮影 → 編集 → デザイン → 実装 → 運用）と
+  `Process`（`ol.chain-flow.is-process`: 理解 → 整理 → 制作 → 確認 → 修正 → 納品）、最後に `p.chain-note`
 - `div.facts` — 数字 4 件（Fields / Audience / Major Services / Person）。画面に入るとカウントアップする
 
 ---
@@ -87,10 +118,10 @@ Hero 直後に置く中心のセクション。音楽・映像・写真・Web・
 | `data-key` | 表示される画像 |
 |---|---|
 | `default` | `images/hero.jpg` |
-| `music` | `images/hero.jpg` |
 | `video` | `https://img.youtube.com/vi/SKv0SR1hNc4/maxresdefault.jpg` |
-| `photo` | `images/photo/kodomo-02.jpg` |
 | `web` | `images/web/ms-calico.jpg` |
+| `photo` | `images/photo/kodomo-02.jpg` |
+| `music` | `images/hero.jpg` |
 | `code` | `images/about.jpg` |
 
 ### リンク（`a.craft-link`）
@@ -99,16 +130,67 @@ Hero 直後に置く中心のセクション。音楽・映像・写真・Web・
 クリックすると `preventDefault()` して Works の該当タブを開いてから `#works` へスクロールする
 （hover で反応するのに押しても何も起きない、という食い違いを無くすため）。
 
-| craft | `data-target-tab` |
-|---|---|
-| MUSIC | `music` |
-| VIDEO | `video` |
-| PHOTO | `photo` |
-| WEB | `web` |
-| CODE | `web` — エンジニアリングの実績は Web パネルの注記に載っているため、専用パネルではなく Web へ送る |
+| 順 | craft | `data-key` | `data-target-tab` |
+|---|---|---|---|
+| 01 | VIDEO | `video` | `video` |
+| 02 | WEB | `web` | `web` |
+| 03 | PHOTO | `photo` | `photo` |
+| 04 | MUSIC | `music` | `music` |
+| 05 | CODE | `code` | `web` — エンジニアリングの実績は Web パネルの注記に載っているため、専用パネルではなく Web へ送る |
 
 `.craft-link` は `href="#works"` を持つため汎用のアンカー処理（機能8）にも該当するが、
 アンカー側で `.craft-link` を除外しているので、スクロールは専用ハンドラ1本だけが行う。
+
+---
+
+## Works の Video カード
+
+`.video-card .meta` は次の構造。**確認できた事実だけを表示する**。
+
+```html
+<div class="meta">
+  <h3>Wedding Profile Movie</h3>
+  <p class="v-type">結婚式プロフィール動画</p>
+  <ul class="v-facts">
+    <li><span>Role</span>Director・Editor</li>
+  </ul>
+</div>
+```
+
+- `.v-type` — 作品の種別（現行の `<p>` から Role 部分を除いたもの）
+- `.v-facts` — ラベル付きの事実リスト。**入れる事実が1つ以上ある場合だけ出力し、空の `ul` は残さない**
+- Role が確認できているのは **Wedding Profile Movie の `Director・Editor` のみ**。
+  他の6本には `.v-facts` を置かず、カード直前に
+  `<!-- TODO: owner confirmation required — Role / Tools / Client / Year unconfirmed -->` を残す（画面には出さない）
+- **Year / Tools / Client は1件も書かない**（→「未確認事項」を参照）
+- hover / focus では `.thumb img` のスケールと `.thumb-label`（`PLAY`）の表示、metadata の明度変化で反応する。
+  **すべて CSS で完結させ、JS は足していない。動画 preview（hover での iframe 生成）も実装しない**
+
+---
+
+## Motion System
+
+duration と easing をトークンに統一し、サイト全体が同じ Motion Language に見えることを優先する。
+
+```css
+--ease:     cubic-bezier(0.22, 0.61, 0.36, 1);
+--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+--dur-hover:  280ms;   /* hover / focus 系: 200〜400ms */
+--dur-reveal: 700ms;   /* 入場・reveal 系: 500〜800ms */
+```
+
+| 対象 | 型 |
+|---|---|
+| hover / focus のトランジション | `--dur-hover` |
+| `.reveal` / 入場アニメーション | `--dur-reveal` |
+| 見出しの入場（`.section-title` / `.contact-title` / `.craft-link`） | Mask / Clip Reveal |
+| セクションの入場 | Y 30〜50px → 0 + opacity 0 → 1 |
+| 画像・サムネイル | scale 1.03〜1.06 → 1（`imgOpen` は 1.06） |
+| 繰り返し要素の stagger | 60〜100ms 刻み |
+
+- bounce / overshoot 系の easing は使わない
+- JS 側のモーション（パララックス / カウントアップ / 進捗バー）は下記「モーション（12〜15）」を参照
+- `prefers-reduced-motion: reduce` では CSS アニメを一括停止し、JS 側もパララックスを登録しない
 
 ---
 
@@ -120,7 +202,8 @@ Hero 直後に置く中心のセクション。音楽・映像・写真・Web・
 2. ナビの `.scrolled` トグル（`scrollY > 50`。rAF スロットル + `{passive:true}`）
 3. `.reveal` の IntersectionObserver（`threshold: 0.15`、交差後 unobserve）。
    `.works-panel` は別オブザーバ（`threshold: 0`）で画面に入ってから `.in` を付ける
-4. Works のタブ切替（`.tab[data-tab]` ↔ `.works-panel[data-panel]`、`aria-selected` も同期）
+4. Works のタブ切替（`.tab[data-tab]` ↔ `.works-panel[data-panel]`。`aria-selected` と roving tabindex を同期し、
+   ArrowRight / ArrowLeft / Home / End のキーボード移動に対応）
 5. 動画モーダル（クリック / Enter / Space で iframe 挿入、`#modalClose`・背景クリック・Escape で閉じる）
 6. Music embed（クリックで iframe に差し替え）
 7. ライトボックス（クリック / Enter / Space で開く、prev・next・Escape・矢印キー、カウンタは `01 / 17` 形式）
@@ -211,6 +294,25 @@ Hero 直後に置く中心のセクション。音楽・映像・写真・Web・
 
 ---
 
+## 未確認事項（owner confirmation required）
+
+リポジトリ内に根拠が無く、**本人の確認が取れるまで画面に出さない**もの。
+推測で埋めない。該当箇所には HTML コメントで
+`<!-- TODO: owner confirmation required — Role / Tools / Client / Year unconfirmed -->` を残す。
+
+| 項目 | 状況 |
+|---|---|
+| **Tools（Premiere Pro / After Effects / Motion Graphics）** | **リポジトリ全体に記載がゼロ。根拠が無いため未掲載。** Hero の補助表記に `VIDEO / MOTION` を使わないのも同じ理由 |
+| **Year（全作品）** | **年の記載がリポジトリ内にゼロ。全作品で根拠なし** |
+| **Role** | 確認できているのは **Wedding Profile Movie の `Director・Editor` のみ**。他の6本は未確認 |
+| **Client（各動画）** | works-note の企業名は「その他の実績」としての記載で、**グリッド内7本との対応が取れていない**ため、カードには未記載 |
+| **ローカル動画素材** | `.mp4` / `.webm` / `.mov` が **0件**。そのため **Hero とカードの動画 preview は未実装**（YouTube iframe を hover で生成する実装は、パフォーマンスと iframe の過剰生成を避けるため行わない） |
+
+画面に出しているのは、リポジトリ内で確認できた事実だけ。
+実績・数字・担当工程・使用ツールを創作しない。
+
+---
+
 ## 主要パス
 
 - `/` (`index.html`) — メイン LP
@@ -243,7 +345,8 @@ images/
 
 ## 未実装 / 次のステップ候補
 
-- Hero 素材を動画ループへ差し替え
+- Hero 素材を動画ループへ差し替え（ローカル動画素材が用意できてから。現状0件）
+- Video カードの Role / Client / Year を本人確認のうえ `.v-facts` に追加
 - OGP 画像 / favicon 設定
 - お問い合わせフォーム（任意）
 - 多言語対応（EN）
