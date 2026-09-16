@@ -3,35 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nao | Things in Life</title>
-<meta name="description" content="Nao - Musician / Videographer / Photographer / Web Designer / Engineer. 人生を遊ぶ。">
+<title>Nao | Music × Video × Photo × Web × Code</title>
+<meta name="description" content="音楽・映像・写真・Web・エンジニアリング。企画から実装まで分業なしで完結させる、5領域のクリエイター / エンジニア。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="global-nav" id="globalNav">
-  <a href="#hero" class="nav-logo">Nao</a>
+  <a href="#hero" class="nav-logo">NAO<span class="dot"></span></a>
   <nav>
     <ul class="nav-list">
-      <li><a href="#works">Works</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#strength"><i>01</i>Strength</a></li>
+      <li><a href="#works"><i>02</i>Works</a></li>
+      <li><a href="#about"><i>03</i>About</a></li>
     </ul>
   </nav>
+  <a href="#contact" class="nav-cta">Contact</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="navDrawer">
+    <span></span><span></span>
+  </button>
 </header>
+
+<div class="nav-drawer" id="navDrawer" hidden>
+  <ul class="nav-drawer-list">
+    <li><a href="#strength"><i>01</i>Strength</a></li>
+    <li><a href="#works"><i>02</i>Works</a></li>
+    <li><a href="#about"><i>03</i>About</a></li>
+    <li><a href="#contact"><i>04</i>Contact</a></li>
+  </ul>
+</div>
 
 <!-- Hero -->
 <section id="hero" class="hero">
-  <div class="hero-image" style="background-image:url('images/hero.jpg');"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <h1 class="hero-title">Nao</h1>
-    <p class="hero-sub">Things in Life</p>
-    <p class="hero-tagline">人生を遊ぶ。</p>
+  <div class="hero-media" id="heroMedia">
+    <div class="hero-layer is-active" data-key="default" style="background-image:url('images/hero.jpg');"></div>
+    <div class="hero-layer" data-key="music" style="background-image:url('images/hero.jpg');"></div>
+    <div class="hero-layer" data-key="video" style="background-image:url('https://img.youtube.com/vi/SKv0SR1hNc4/maxresdefault.jpg');"></div>
+    <div class="hero-layer" data-key="photo" style="background-image:url('images/photo/kodomo-02.jpg');"></div>
+    <div class="hero-layer" data-key="web" style="background-image:url('images/web/rouge-rpg.jpg');"></div>
+    <div class="hero-layer" data-key="code" style="background-image:url('images/about.jpg');"></div>
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow"><span class="mark"></span>Creative × Engineering — 福井 / Tokyo</p>
+    <ul class="craft-list" id="craftList">
+      <li class="craft-line" data-key="music">
+        <span class="craft-idx">01</span>
+        <span class="craft-name">MUSIC</span>
+        <span class="craft-jp">作詞・作曲・バンド</span>
+      </li>
+      <li class="craft-line" data-key="video">
+        <span class="craft-idx">02</span>
+        <span class="craft-name">VIDEO</span>
+        <span class="craft-jp">MV・広告・ウェディング</span>
+      </li>
+      <li class="craft-line" data-key="photo">
+        <span class="craft-idx">03</span>
+        <span class="craft-name">PHOTO</span>
+        <span class="craft-jp">人物・商品・イベント</span>
+      </li>
+      <li class="craft-line" data-key="web">
+        <span class="craft-idx">04</span>
+        <span class="craft-name">WEB</span>
+        <span class="craft-jp">デザイン・コーディング</span>
+      </li>
+      <li class="craft-line" data-key="code">
+        <span class="craft-idx">05</span>
+        <span class="craft-name">CODE</span>
+        <span class="craft-jp">開発・PM</span>
+      </li>
+    </ul>
+    <div class="hero-foot">
+      <h1 class="hero-claim">5つの領域を、<b>ひとりで</b>。<br>企画から実装まで、分業なしで届ける。</h1>
+      <p class="hero-motto">人生を遊ぶ。</p>
+    </div>
   </div>
   <div class="scroll-indicator">
     <span>Scroll</span>
@@ -39,49 +88,178 @@
   </div>
 </section>
 
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>スカパー</span><span class="sep">◦</span>
+    <span>LINE</span><span class="sep">◦</span>
+    <span>トヨタイムズ</span><span class="sep">◦</span>
+    <span>ホットペッパー</span><span class="sep">◦</span>
+    <span>湘南美容クリニック</span><span class="sep">◦</span>
+    <span>ワーナーミュージック関連アーティスト</span><span class="sep">◦</span>
+    <span>福井テレビ</span><span class="sep">◦</span>
+    <span>ミリオンロック</span><span class="sep">◦</span>
+    <span>Chronoswiss</span><span class="sep">◦</span>
+    <span>水炊き玄海</span><span class="sep">◦</span>
+    <span>こどもしゃしんびより</span><span class="sep">◦</span>
+    <span>スカパー</span><span class="sep">◦</span>
+    <span>LINE</span><span class="sep">◦</span>
+    <span>トヨタイムズ</span><span class="sep">◦</span>
+    <span>ホットペッパー</span><span class="sep">◦</span>
+    <span>湘南美容クリニック</span><span class="sep">◦</span>
+    <span>ワーナーミュージック関連アーティスト</span><span class="sep">◦</span>
+    <span>福井テレビ</span><span class="sep">◦</span>
+    <span>ミリオンロック</span><span class="sep">◦</span>
+    <span>Chronoswiss</span><span class="sep">◦</span>
+    <span>水炊き玄海</span><span class="sep">◦</span>
+    <span>こどもしゃしんびより</span><span class="sep">◦</span>
+  </div>
+</div>
+
+<!-- Strength -->
+<section id="strength" class="section strength">
+  <div class="section-head reveal">
+    <span class="section-num">01 / Strength</span>
+    <h2 class="section-title">尖っている<br>ところ</h2>
+    <p class="section-lead">「できることが多い」ではなく、「渡さずに済む」。<br>ひとりの中で企画・制作・実装がつながっていることが、いちばんの武器です。</p>
+  </div>
+
+  <div class="strength-list">
+    <article class="strength-item reveal">
+      <span class="s-num">01</span>
+      <div class="s-body">
+        <h3>分業しないから、ブレない。</h3>
+        <p>企画・音楽・撮影・編集・デザイン・実装。通常なら3〜5社に分かれる工程を、ひとりで通します。伝言ゲームが起きないぶん、最初に決めた狙いがそのまま最後まで残ります。</p>
+        <ul class="s-tags">
+          <li>Planning</li>
+          <li>Direction</li>
+          <li>Production</li>
+          <li>Implementation</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="strength-item reveal">
+      <span class="s-num">02</span>
+      <div class="s-body">
+        <h3>商業の現場で通った映像と写真。</h3>
+        <p>湘南美容クリニックのYouTube、ワーナーミュージック関連アーティストのショートMV、ウェディング映像。写真は人物・商品・イベントまで。趣味の延長ではなく、納品条件のある仕事として重ねてきました。</p>
+        <ul class="s-tags">
+          <li>MV</li>
+          <li>Ad・YouTube</li>
+          <li>Wedding</li>
+          <li>Portrait</li>
+          <li>Product</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="strength-item reveal">
+      <span class="s-num">03</span>
+      <div class="s-body">
+        <h3>大規模サービスの開発を知っている。</h3>
+        <p>スカパー、LINE、トヨタイムズ、ホットペッパー。プログラマー / PM として改修・推進に従事。「見た目だけ良くて運用できない」を避けられるのは、作る側と運ぶ側の両方にいたからです。</p>
+        <ul class="s-tags">
+          <li>Programmer</li>
+          <li>PM</li>
+          <li>Frontend</li>
+          <li>Operation</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="strength-item reveal">
+      <span class="s-num">04</span>
+      <div class="s-body">
+        <h3>人を集めた実績が、音楽側にある。</h3>
+        <p>福井テレビ新番組のテーマソング起用、音楽フェス「ミリオンロック」出演、ツアーファイナルの自主企画で120人動員。届ける導線まで自分で設計してきた経験が、そのまま制作の判断基準になっています。</p>
+        <ul class="s-tags">
+          <li>Songwriting</li>
+          <li>Live</li>
+          <li>Booking</li>
+          <li>Promotion</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="chain reveal">
+    <p class="chain-label">End-to-End</p>
+    <ol class="chain-flow">
+      <li>企画</li>
+      <li>音楽</li>
+      <li>撮影</li>
+      <li>編集</li>
+      <li>デザイン</li>
+      <li>実装</li>
+      <li>運用</li>
+    </ol>
+    <p class="chain-note">— この一本を、途中で誰にも渡さない。</p>
+  </div>
+
+  <div class="facts reveal">
+    <div class="fact">
+      <span class="f-num">05</span>
+      <span class="f-label">Fields<em>音楽・映像・写真・Web・開発</em></span>
+    </div>
+    <div class="fact">
+      <span class="f-num">120</span>
+      <span class="f-label">Audience<em>自主企画ライブ動員</em></span>
+    </div>
+    <div class="fact">
+      <span class="f-num">04</span>
+      <span class="f-label">Major Services<em>大規模サービス開発に参画</em></span>
+    </div>
+    <div class="fact">
+      <span class="f-num">01</span>
+      <span class="f-label">Person<em>企画から実装まで完結</em></span>
+    </div>
+  </div>
+</section>
+
 <!-- Works -->
 <section id="works" class="section works">
   <div class="section-head reveal">
-    <span class="section-num">01</span>
+    <span class="section-num">02 / Works</span>
     <h2 class="section-title">Works</h2>
     <p class="section-lead">技術とクリエイティブを横断した、これまでの仕事。</p>
   </div>
 
-  <div class="works-tabs reveal">
-    <button class="tab active" data-tab="video">Video</button>
-    <button class="tab" data-tab="photo">Photo</button>
-    <button class="tab" data-tab="web">Web</button>
-    <button class="tab" data-tab="music">Music</button>
+  <div class="works-tabs reveal" role="tablist" aria-label="Works カテゴリ">
+    <button class="tab active" id="tab-video" data-tab="video" role="tab" aria-selected="true" aria-controls="panel-video"><i>01</i>Video</button>
+    <button class="tab" id="tab-photo" data-tab="photo" role="tab" aria-selected="false" aria-controls="panel-photo"><i>02</i>Photo</button>
+    <button class="tab" id="tab-web" data-tab="web" role="tab" aria-selected="false" aria-controls="panel-web"><i>03</i>Web</button>
+    <button class="tab" id="tab-music" data-tab="music" role="tab" aria-selected="false" aria-controls="panel-music"><i>04</i>Music</button>
   </div>
 
   <!-- Video -->
-  <div class="works-panel active" data-panel="video">
+  <div class="works-panel active" id="panel-video" data-panel="video" role="tabpanel" aria-labelledby="tab-video">
     <div class="video-grid">
-      <article class="video-card" data-video="142x3IU_GyE">
+      <article class="video-card" tabindex="0" role="button" aria-label="動画を再生" data-video="142x3IU_GyE">
         <div class="thumb"><img src="https://img.youtube.com/vi/142x3IU_GyE/maxresdefault.jpg" alt="Wedding Profile Movie" loading="lazy"><div class="play"><i class="fa-solid fa-play"></i></div></div>
         <div class="meta"><h3>Wedding Profile Movie</h3><p>結婚式プロフィール動画 / Director・Editor</p></div>
       </article>
-      <article class="video-card" data-video="TyuOkobJHOw">
+      <article class="video-card" tabindex="0" role="button" aria-label="動画を再生" data-video="TyuOkobJHOw">
         <div class="thumb"><img src="https://img.youtube.com/vi/TyuOkobJHOw/maxresdefault.jpg" alt="Band MV" loading="lazy"><div class="play"><i class="fa-solid fa-play"></i></div></div>
         <div class="meta"><h3>Band Music Video</h3><p>オリジナル楽曲 MV</p></div>
       </article>
-      <article class="video-card" data-video="1q9tMBzbTQE">
+      <article class="video-card" tabindex="0" role="button" aria-label="動画を再生" data-video="1q9tMBzbTQE">
         <div class="thumb"><img src="https://img.youtube.com/vi/1q9tMBzbTQE/maxresdefault.jpg" alt="Band MV" loading="lazy"><div class="play"><i class="fa-solid fa-play"></i></div></div>
         <div class="meta"><h3>Band Music Video</h3><p>オリジナル楽曲 MV</p></div>
       </article>
-      <article class="video-card" data-video="SKv0SR1hNc4">
+      <article class="video-card" tabindex="0" role="button" aria-label="動画を再生" data-video="SKv0SR1hNc4">
         <div class="thumb"><img src="https://img.youtube.com/vi/SKv0SR1hNc4/maxresdefault.jpg" alt="Things in Life" loading="lazy"><div class="play"><i class="fa-solid fa-play"></i></div></div>
         <div class="meta"><h3>Things in Life</h3><p>YouTubeチャンネル MV</p></div>
       </article>
-      <article class="video-card" data-video="KlmVmm9fhHU">
+      <article class="video-card" tabindex="0" role="button" aria-label="動画を再生" data-video="KlmVmm9fhHU">
         <div class="thumb"><img src="https://img.youtube.com/vi/KlmVmm9fhHU/hqdefault.jpg" alt="Things in Life" loading="lazy"><div class="play"><i class="fa-solid fa-play"></i></div></div>
         <div class="meta"><h3>Things in Life</h3><p>YouTubeチャンネル MV</p></div>
       </article>
-      <article class="video-card" data-video="w4ONQvC6qxo">
+      <article class="video-card" tabindex="0" role="button" aria-label="動画を再生" data-video="w4ONQvC6qxo">
         <div class="thumb"><img src="https://img.youtube.com/vi/w4ONQvC6qxo/maxresdefault.jpg" alt="Things in Life" loading="lazy"><div class="play"><i class="fa-solid fa-play"></i></div></div>
         <div class="meta"><h3>Things in Life</h3><p>YouTubeチャンネル MV</p></div>
       </article>
-      <article class="video-card" data-video="jR8EvJV9ETA">
+      <article class="video-card" tabindex="0" role="button" aria-label="動画を再生" data-video="jR8EvJV9ETA">
         <div class="thumb"><img src="https://img.youtube.com/vi/jR8EvJV9ETA/maxresdefault.jpg" alt="Portfolio Movie" loading="lazy"><div class="play"><i class="fa-solid fa-play"></i></div></div>
         <div class="meta"><h3>Portfolio Movie</h3><p>ポートフォリオ動画</p></div>
       </article>
@@ -90,58 +268,62 @@
   </div>
 
   <!-- Photo -->
-  <div class="works-panel" data-panel="photo">
+  <div class="works-panel" id="panel-photo" data-panel="photo" role="tabpanel" aria-labelledby="tab-photo">
 
     <div class="photo-category">
       <div class="photo-category-head">
+        <span class="pc-idx">A</span>
         <h3>水炊き玄海</h3>
         <p>メニュー撮影</p>
       </div>
       <div class="photo-grid">
-        <figure class="photo-item"><img src="images/photo/genkai-01.jpg" alt="水炊き玄海" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/genkai-02.jpg" alt="水炊き玄海" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/genkai-03.jpg" alt="水炊き玄海" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/genkai-04.jpg" alt="水炊き玄海" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/genkai-01.jpg" alt="水炊き玄海" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/genkai-02.jpg" alt="水炊き玄海" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/genkai-03.jpg" alt="水炊き玄海" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/genkai-04.jpg" alt="水炊き玄海" loading="lazy"></figure>
       </div>
     </div>
 
     <div class="photo-category">
       <div class="photo-category-head">
+        <span class="pc-idx">B</span>
         <h3>Chronoswiss</h3>
         <p>イベント撮影</p>
       </div>
       <div class="photo-grid">
-        <figure class="photo-item"><img src="images/photo/chronoswiss-01.jpg" alt="Chronoswiss" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/chronoswiss-02.jpg" alt="Chronoswiss" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/chronoswiss-03.jpg" alt="Chronoswiss" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/chronoswiss-04.jpg" alt="Chronoswiss" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/chronoswiss-01.jpg" alt="Chronoswiss" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/chronoswiss-02.jpg" alt="Chronoswiss" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/chronoswiss-03.jpg" alt="Chronoswiss" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/chronoswiss-04.jpg" alt="Chronoswiss" loading="lazy"></figure>
       </div>
     </div>
 
     <div class="photo-category">
       <div class="photo-category-head">
+        <span class="pc-idx">C</span>
         <h3>こどもしゃしんびより</h3>
         <p>出張撮影</p>
       </div>
       <div class="photo-grid">
-        <figure class="photo-item"><img src="images/photo/kodomo-01.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/kodomo-02.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/kodomo-03.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/kodomo-04.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/kodomo-05.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/kodomo-01.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/kodomo-02.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/kodomo-03.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/kodomo-04.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/kodomo-05.jpg" alt="こどもしゃしんびより" loading="lazy"></figure>
       </div>
     </div>
 
     <div class="photo-category">
       <div class="photo-category-head">
+        <span class="pc-idx">D</span>
         <h3>Portrait</h3>
         <p>ポートレート撮影</p>
       </div>
       <div class="photo-grid">
-        <figure class="photo-item"><img src="images/photo/portrait-01.jpg" alt="Portrait" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/portrait-02.jpg" alt="Portrait" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/portrait-03.jpg" alt="Portrait" loading="lazy"></figure>
-        <figure class="photo-item"><img src="images/photo/portrait-04.jpg" alt="Portrait" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/portrait-01.jpg" alt="Portrait" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/portrait-02.jpg" alt="Portrait" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/portrait-03.jpg" alt="Portrait" loading="lazy"></figure>
+        <figure class="photo-item" tabindex="0" role="button" aria-label="写真を拡大表示"><img src="images/photo/portrait-04.jpg" alt="Portrait" loading="lazy"></figure>
       </div>
     </div>
 
@@ -150,32 +332,32 @@
   </div>
 
   <!-- Web -->
-  <div class="works-panel" data-panel="web">
+  <div class="works-panel" id="panel-web" data-panel="web" role="tabpanel" aria-labelledby="tab-web">
     <div class="web-grid">
       <a class="web-card" href="https://www.kodomoshashinbiyori.com/" target="_blank" rel="noopener">
         <div class="web-frame">
-          <div class="web-bar"><span></span><span></span><span></span></div>
+          <div class="web-bar"><span></span><span></span><span></span><em>kodomoshashinbiyori.com</em></div>
           <div class="web-screen">
             <img src="images/web/kodomoshashinbiyori.jpg" alt="kodomoshashinbiyori.com" loading="lazy">
           </div>
         </div>
-        <div class="web-meta"><h3>こどもしゃしんびより</h3><p>子ども撮影サービス / Design・Coding</p></div>
+        <div class="web-meta"><h3>こどもしゃしんびより<i class="fa-solid fa-arrow-up-right-from-square"></i></h3><p>子ども撮影サービス / Design・Coding</p></div>
       </a>
       <a class="web-card" href="https://www.rouge-rpg.com/" target="_blank" rel="noopener">
         <div class="web-frame">
-          <div class="web-bar"><span></span><span></span><span></span></div>
+          <div class="web-bar"><span></span><span></span><span></span><em>rouge-rpg.com</em></div>
           <div class="web-screen">
             <img src="images/web/rouge-rpg.jpg" alt="rouge-rpg.com" loading="lazy">
           </div>
         </div>
-        <div class="web-meta"><h3>Rouge Roppongi</h3><p>店舗サイト / Design・Coding</p></div>
+        <div class="web-meta"><h3>Rouge Roppongi<i class="fa-solid fa-arrow-up-right-from-square"></i></h3><p>店舗サイト / Design・Coding</p></div>
       </a>
     </div>
     <p class="works-note">エンジニアとして スカパー / LINE / トヨタイムズ / ホットペッパー の改修・推進業務にも従事。</p>
   </div>
 
   <!-- Music -->
-  <div class="works-panel" data-panel="music">
+  <div class="works-panel" id="panel-music" data-panel="music" role="tabpanel" aria-labelledby="tab-music">
     <div class="music-wrap">
       <div class="music-player">
         <div class="yt-embed" id="musicEmbed" data-video="TyuOkobJHOw">
@@ -186,10 +368,10 @@
       <div class="music-credits">
         <h3>Music Career</h3>
         <ul>
-          <li>福井テレビ 新番組テーマソング 起用</li>
-          <li>音楽フェス「ミリオンロック」出演</li>
-          <li>福井ライブハウスにて自主企画 120人動員</li>
-          <li>オリジナル楽曲制作 / バンド活動</li>
+          <li><span>福井テレビ 新番組テーマソング 起用</span></li>
+          <li><span>音楽フェス「ミリオンロック」出演</span></li>
+          <li><span>福井ライブハウスにて自主企画 120人動員</span></li>
+          <li><span>オリジナル楽曲制作 / バンド活動</span></li>
         </ul>
       </div>
     </div>
@@ -198,28 +380,30 @@
 
 <!-- About -->
 <section id="about" class="section about">
-  <div class="section-head reveal">
-    <span class="section-num">02</span>
-    <h2 class="section-title">About</h2>
-  </div>
-  <div class="about-grid">
-    <div class="about-photo reveal">
-      <img src="images/about.jpg" alt="Nao - Profile">
+  <div class="about-inner">
+    <div class="section-head reveal">
+      <span class="section-num">03 / About</span>
+      <h2 class="section-title">About</h2>
     </div>
-    <div class="about-text reveal">
-      <p class="about-name">Nao</p>
-      <p class="about-role">Musician / Videographer / Photographer / Web Designer / Engineer</p>
-      <p>福井県出身。学生時代よりバンド活動を行い、オリジナル楽曲制作・ライブ活動を経験。福井テレビ番組のテーマソング起用や、音楽フェス「ミリオンロック」への出演を経て、ツアーファイナルでは地元ライブハウスで120人規模の自主イベントを企画・開催。</p>
-      <p>その後、活動を映像・写真・Web領域へと拡大。ウェディング映像、湘南美容クリニックYouTube、MV、ワーナーミュージック関連アーティストのショートMVなどを手がけ、カメラマンとしてもポートレートから企業・イベントまで幅広く対応。</p>
-      <p>エンジニアとしてはスカパー、LINE、トヨタイムズ、ホットペッパー等の改修・推進に従事。プログラマー / PMとして開発支援を行う。</p>
-      <p class="about-motto">— 「人生を遊ぶ」をテーマに、技術とクリエイティブを横断した表現・体験づくりを。</p>
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <img src="images/about.jpg" alt="Nao - Profile">
+        <span class="about-badge">Nao — Things in Life</span>
+      </div>
+      <div class="about-text reveal">
+        <p class="about-role">Musician / Videographer / Photographer / Web Designer / Engineer</p>
+        <p>福井県出身。学生時代よりバンド活動を行い、オリジナル楽曲制作・ライブ活動を経験。福井テレビ番組のテーマソング起用や、音楽フェス「ミリオンロック」への出演を経て、ツアーファイナルでは地元ライブハウスで120人規模の自主イベントを企画・開催。</p>
+        <p>その後、活動を映像・写真・Web領域へと拡大。ウェディング映像、湘南美容クリニックYouTube、MV、ワーナーミュージック関連アーティストのショートMVなどを手がけ、カメラマンとしてもポートレートから企業・イベントまで幅広く対応。</p>
+        <p>エンジニアとしてはスカパー、LINE、トヨタイムズ、ホットペッパー等の改修・推進に従事。プログラマー / PMとして開発支援を行う。</p>
+        <p class="about-motto">「人生を遊ぶ」をテーマに、技術とクリエイティブを横断した表現・体験づくりを。</p>
 
-      <div class="services">
-        <span><i class="fa-solid fa-video"></i>Video</span>
-        <span><i class="fa-solid fa-camera"></i>Photo</span>
-        <span><i class="fa-solid fa-code"></i>Web</span>
-        <span><i class="fa-solid fa-laptop-code"></i>Engineering</span>
-        <span><i class="fa-solid fa-music"></i>Music</span>
+        <div class="services">
+          <span><i class="fa-solid fa-music"></i>Music</span>
+          <span><i class="fa-solid fa-video"></i>Video</span>
+          <span><i class="fa-solid fa-camera"></i>Photo</span>
+          <span><i class="fa-solid fa-code"></i>Web</span>
+          <span><i class="fa-solid fa-laptop-code"></i>Engineering</span>
+        </div>
       </div>
     </div>
   </div>
@@ -228,24 +412,24 @@
 <!-- Contact -->
 <section id="contact" class="section contact">
   <div class="contact-inner reveal">
-    <span class="section-num">03</span>
-    <h2 class="section-title">Contact</h2>
-    <p class="contact-lead">お仕事のご依頼・お問い合わせは SNS のDMよりお気軽に。</p>
-    <div class="sns">
-      <a href="https://www.instagram.com/nao_thingsinlife/" target="_blank" rel="noopener" aria-label="Instagram">
-        <i class="fa-brands fa-instagram"></i>
-        <span>@nao_thingsinlife</span>
-      </a>
-    </div>
+    <span class="section-num">04 / Contact</span>
+    <h2 class="contact-title">一本で<br>つくれます。</h2>
+    <p class="contact-lead">映像だけ、写真だけ、サイトだけ。もちろん一部でも。<br>お仕事のご依頼・ご相談は SNS のDMよりお気軽に。</p>
+    <a class="contact-btn" href="https://www.instagram.com/nao_thingsinlife/" target="_blank" rel="noopener">
+      <i class="fa-brands fa-instagram"></i>
+      <span>@nao_thingsinlife</span>
+      <em>Send DM</em>
+    </a>
   </div>
 </section>
 
 <footer class="footer">
-  <p>© Nao / Things in Life</p>
+  <p class="f-left">© Nao / Things in Life</p>
+  <p class="f-right">Music · Video · Photo · Web · Code</p>
 </footer>
 
 <!-- Video Modal -->
-<div class="modal" id="videoModal">
+<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="動画プレイヤー">
   <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
   <div class="modal-inner">
     <div class="modal-frame" id="modalFrame"></div>
@@ -253,7 +437,7 @@
 </div>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
   <button class="lightbox-prev" id="lightboxPrev" aria-label="Prev"><i class="fa-solid fa-chevron-left"></i></button>
   <button class="lightbox-next" id="lightboxNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
