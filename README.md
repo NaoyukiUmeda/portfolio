@@ -7,23 +7,30 @@
 
 ## デザイン方針（リデザイン後）
 
-グラフィック・エディトリアル寄りの「尖りが一目で分かる」トーンに刷新。
+グラフィック・エディトリアル寄りのトーンに刷新。
+
+**強さはデザインで見せ、文言では主張しない。**
+コピーは事実と、何ができるかだけを書く（自己賛美・優位性の主張を置かない）。
+印象づけはタイポグラフィのスケール・コントラスト・余白・ヘアライン・モーションが担当する。
 
 | | 内容 |
 |---|---|
 | 地色 | 黒 `#000000`、面の段差は `#0a0a0a` / `#121212` |
 | 見出し | Archivo weight **800** の特大ディスプレイ（`letter-spacing:-0.04em` / `line-height:0.88`） |
-| メタラベル | JetBrains Mono の小さな英字ラベル（セクション番号・インデックス・タグ） |
+| メタラベル | JetBrains Mono の小さな英字ラベル（セクション番号・インデックス） |
 | 日本語本文 | Noto Sans JP 300〜400 / `line-height:2.0` |
-| アクセント | エレクトリックライム `#d8fb4f` を少量だけ（線・番号・hover・小さな印） |
+| アクセント | エレクトリックライム `#d8fb4f` は **signal（押せるもの・今ここ）だけ**に限定。`:focus-visible` / `.nav-cta` / `.contact-btn:hover` / `.nav-logo .dot` / `.hero-eyebrow .mark` / `::selection` / スクロール進捗バー。それ以外は白・グレー・黒の3階調 |
 | 形 | `border-radius: 0`、`box-shadow` によるエレベーションなし、階層は 1px ヘアラインと面の差で作る |
+| 動き | 色と情報量は静かに、動きは華やかに。入場・パララックス・スタッガー・カウントアップで見せる |
 
 アクセシビリティ:
 
 - 見出し階層は Hero の `h1.hero-claim` から始まる
+- Hero の 5 行は `a.craft-link` なので、キーボードで到達・実行でき、focus でも背景が切り替わる
 - ライム地に文字を置く場合は文字色を `#000` にする（白は不可）
 - フォーカス可能要素には `:focus-visible` でライムのアウトライン
-- `prefers-reduced-motion: reduce` で marquee / kenburns / reveal を停止し、`.reveal` は最初から可視
+- `prefers-reduced-motion: reduce` で marquee / kenburns / reveal などの CSS アニメを停止し、`.reveal` は最初から可視。
+  JS 側もパララックスを登録せず、カウントアップは即座に最終値にする
 - 写真 (`.photo-item`) と動画カード (`.video-card`) は `tabindex="0"` / `role="button"` で、Enter・Space からライトボックス / モーダルを開ける
 - ドロワー・モーダル・ライトボックスは開いている間 Tab がその中で循環する（フォーカストラップ）
 - ドロワー展開中は `<body>` に `.drawer-open` が付き、CSS 側でヘッダーのロゴと CTA を無効化する
@@ -38,9 +45,9 @@
 | # | セクション | ID / クラス | 内容 |
 |---|---|---|---|
 | 1 | Nav | `header#globalNav.global-nav` | 固定ヘッダー。スクロール 50px 超で `.scrolled`。560px 以下は `button#navToggle` + `div#navDrawer` のドロワー |
-| 2 | Hero | `section#hero.hero` | 5領域（MUSIC / VIDEO / PHOTO / WEB / CODE）の巨大リスト。hover で背景切替 |
+| 2 | Hero | `section#hero.hero` | 5領域（MUSIC / VIDEO / PHOTO / WEB / CODE）の巨大リスト。hover / focus で背景切替、クリックで Works の該当タブへ |
 | 3 | Marquee | `div.marquee` | クライアント名の横流れティッカー |
-| 4 | **Strength** | `section#strength.section.strength` | **今回の主役セクション** |
+| 4 | **Capabilities** | `section#strength.section.strength` | **中心となるセクション**（表示ラベルは Capabilities、ID とクラスは `strength` のまま） |
 | 5 | Works | `section#works.section.works` | Video / Photo / Web / Music のタブ切替 |
 | 6 | About | `section#about.section.about` | プロフィール + services |
 | 7 | Contact | `section#contact.section.contact` | Instagram DM への導線 |
@@ -50,35 +57,32 @@
 
 ---
 
-## Strength セクション（今回の主役）
+## Capabilities セクション（`#strength`）
 
-これまで About の文章に埋もれていた「尖り」を、Hero 直後の専用セクションとして可視化したもの。
-伝えたいのは次の 2 点。
-
-1. **音楽 → 映像 → 写真 → デザイン → 実装 を、ひとりで通せる。**
-   通常なら複数社に分かれる工程を分業せずに完結させられること。
-2. **商業クリエイティブの実績と、大規模サービス開発の実績の両方を持っている。**
-   （スカパー / LINE / トヨタイムズ / ホットペッパー）
-
-この組み合わせが希少である、という一点にセクション全体を集中させている。
+Hero 直後に置く中心のセクション。音楽・映像・写真・Web・開発の5領域を、
+企画から実装まで一人で手がけていることを、事実だけで並べる。
+自己評価や優位性の主張は文言に置かず、レイアウトとスケールで扱いの大きさを示す。
 
 構成:
 
-- `div.section-head` — セクション番号 `01 / Strength` + タイトル + リード
-- `div.strength-list` — `article.strength-item` ×4（番号 `s-num` + 本文 + `ul.s-tags`）
-- `div.chain` — End-to-End の工程フロー（企画 → 音楽 → 撮影 → 編集 → デザイン → 実装 → 運用）
-- `div.facts` — 数字 4 件（Fields / Audience / Major Services / Person）
+- `div.section-head` — セクション番号 `01 / Capabilities` + タイトル + リード
+- `div.strength-list` — `article.strength-item` ×4（番号 `s-num` + `h3` + `p` の1カラム）
+- `div.chain` — 工程フロー（企画 → 音楽 → 撮影 → 編集 → デザイン → 実装 → 運用）
+- `div.facts` — 数字 4 件（Fields / Audience / Major Services / Person）。画面に入るとカウントアップする
 
 ---
 
-## Hero の画像切替
+## Hero の背景切替とリンク
 
-`#craftList` の各行 `.craft-line` に `mouseenter` すると、その行の `data-key` と一致する
+### 背景切替
+
+`#craftList` の各行 `.craft-line` に `mouseenter` / `focusin` すると、その行の `data-key` と一致する
 `#heroMedia .hero-layer` に `.is-active` が付き、背景画像がクロスフェードする。
-`#craftList` から `mouseleave` すると `data-key="default"` に戻る。
+リストから離れる（`mouseleave`）か、フォーカスがリスト外へ出ると `data-key="default"` に戻る。
 
-`window.matchMedia('(hover: hover)')` が false のタッチ端末ではこのハンドラを登録しない
-（タップで意図せず切り替わるのを防ぐため）。
+`mouseenter` は `window.matchMedia('(hover: hover)')` が true のときだけ登録する
+（タッチ端末でタップ時に意図せず切り替わるのを防ぐため）。
+`focusin` は端末を問わず登録するので、キーボードで辿ったときも背景が変わる。
 
 | `data-key` | 表示される画像 |
 |---|---|
@@ -86,8 +90,25 @@
 | `music` | `images/hero.jpg` |
 | `video` | `https://img.youtube.com/vi/SKv0SR1hNc4/maxresdefault.jpg` |
 | `photo` | `images/photo/kodomo-02.jpg` |
-| `web` | `images/web/rouge-rpg.jpg` |
+| `web` | `images/web/ms-calico.jpg` |
 | `code` | `images/about.jpg` |
+
+### リンク（`a.craft-link`）
+
+各行の中身は `a.craft-link[href="#works"][data-target-tab]` で包まれている。
+クリックすると `preventDefault()` して Works の該当タブを開いてから `#works` へスクロールする
+（hover で反応するのに押しても何も起きない、という食い違いを無くすため）。
+
+| craft | `data-target-tab` |
+|---|---|
+| MUSIC | `music` |
+| VIDEO | `video` |
+| PHOTO | `photo` |
+| WEB | `web` |
+| CODE | `web` — エンジニアリングの実績は Web パネルの注記に載っているため、専用パネルではなく Web へ送る |
+
+`.craft-link` は `href="#works"` を持つため汎用のアンカー処理（機能8）にも該当するが、
+アンカー側で `.craft-link` を除外しているので、スクロールは専用ハンドラ1本だけが行う。
 
 ---
 
@@ -96,16 +117,22 @@
 すべて素の JS。IIFE 1 本にまとめてある。
 
 1. YouTube サムネのフォールバック（`maxresdefault` → `hqdefault`）
-2. ナビの `.scrolled` トグル（`scrollY > 50`）
-3. `.reveal` の IntersectionObserver（`threshold: 0.15`、交差後 unobserve）
+2. ナビの `.scrolled` トグル（`scrollY > 50`。rAF スロットル + `{passive:true}`）
+3. `.reveal` の IntersectionObserver（`threshold: 0.15`、交差後 unobserve）。
+   `.works-panel` は別オブザーバ（`threshold: 0`）で画面に入ってから `.in` を付ける
 4. Works のタブ切替（`.tab[data-tab]` ↔ `.works-panel[data-panel]`、`aria-selected` も同期）
 5. 動画モーダル（クリック / Enter / Space で iframe 挿入、`#modalClose`・背景クリック・Escape で閉じる）
 6. Music embed（クリックで iframe に差し替え）
 7. ライトボックス（クリック / Enter / Space で開く、prev・next・Escape・矢印キー、カウンタは `01 / 17` 形式）
-8. アンカーのスムーススクロール（固定ヘッダー分のオフセット）
-9. Hero の画像切替（hover 可能な端末のみ）
+8. アンカーのスムーススクロール（固定ヘッダー分のオフセット。`.craft-link` は除外）
+9. Hero の背景切替（`mouseenter` は hover 可能な端末のみ / `focusin` は常時）
+9-b. `a.craft-link` のクリック → Works の該当タブへ切替えてスクロール
 10. `prefers-reduced-motion: reduce` 尊重（`.reveal` は即 `.in`、スクロールは `auto`）
 11. モバイルナビ（`#navToggle` / `#navDrawer`）
+12. Hero 背景のパララックス
+13. `.photo-item` のスタッガー添字 `--reveal-i`
+14. `.f-num` のカウントアップ
+15. スクロール進捗バー（`#scrollProgress`）
 
 ### 11. モバイルナビ
 
@@ -121,6 +148,34 @@
   トグル・リンククリック・Escape・561px 以上へのリサイズのいずれで閉じても外れる
 - 幅が 561px 以上になったら（`matchMedia` の change と `resize`）強制的に閉じる
 - `#navToggle` / `#navDrawer` が無くても落ちない
+
+### モーション（12〜15）
+
+「動きで華やかに、色と情報量は静かに」の配分。CSS 側の入場・マスクリビール・
+スタッガーと合わせて、JS は次の4つを担当する。
+
+| # | 内容 |
+|---|---|
+| 12 | **Hero 背景のパララックス** — `#heroMedia` を `translate3d(0, scrollY*0.35, 0)` でスクロールより遅く動かす。Hero の高さを超えてスクロールしたら計算を止める |
+| — | **Works パネルの入場** — `.works-panel` を `threshold: 0` のオブザーバで監視し、画面に入ったら `.in` を付ける（CSS のアニメーション起点は `.works-panel.active.in`）。読み込み直後の画面外で再生し切るのを防ぐ。タブ切替で表示された時点でも `.in` が付く。reduced-motion では即座に付与 |
+| 13 | **スタッガー添字** — `.photo-grid` 内の `.photo-item` に `--reveal-i`（0 起点）を設定。CSS が `transition-delay: calc(var(--reveal-i,0) * 60ms)` で使う。他の繰り返し要素は CSS の `:nth-child` が担当 |
+| 14 | **数字のカウントアップ** — `.f-num[data-count-to]` を 0 から約1.2s（ease-out）で数え上げる |
+| 15 | **スクロール進捗バー** — `#scrollProgress span` の `width` にスクロール率を反映 |
+
+守っている制約:
+
+- `scroll` / `resize` は `{ passive: true }` + `requestAnimationFrame` スロットル。
+  スクロールイベント内で直接 DOM を触らない
+- パララックスは `prefers-reduced-motion: reduce` のとき**登録しない**
+- カウントアップは `prefers-reduced-motion: reduce` のとき即座に最終値。
+  IntersectionObserver（`.facts`、`threshold:0.3`）で**一度だけ**実行し、その場で `unobserve` する
+- カウントアップのゼロ埋めは、**元の表記が先頭ゼロを持つときだけ**行う（`/^0\d/` で判定）。
+  `05` `04` `01` は開始・途中・終了とも2桁ゼロ埋め、`120` はゼロ埋めせず `0 → 120` と数える
+  （3桁固定にすると途中が `014` `036` のように数値として不自然に見えるため）。
+  `data-count-to` が無い / 数値でない場合は何もせず既存表示を残す
+- 進捗バーは reduced-motion でも動かす（演出ではなく位置情報のため）。
+  分母 `scrollHeight - clientHeight` が 0 以下なら 0 として扱い、`NaN` / `Infinity` を出さない。値は 0〜1 にクランプ
+- アニメーションライブラリは不使用（素の JS のみ）
 
 ### フォーカストラップ
 
@@ -140,6 +195,19 @@
 - `body.style.overflow` はどれを閉じても `''` に戻す
 - モーダル / ライトボックスは開いた起点要素を変数に保持し、閉じるときにそこへフォーカスを戻す
 - 任意要素はすべて null チェックしてから参照する
+
+### 既知の制約
+
+**動画モーダルで YouTube の iframe 内へフォーカスが入ると Escape が効かなくなる。**
+
+- 発生条件: モーダルを開いたあと Tab を押してフォーカスが `<iframe>` の中（YouTube プレイヤー）へ移った場合。
+  以降のキーイベントは iframe 側が受け取るため `document` の `keydown` に届かず、Escape で閉じられない。
+  `body` の `overflow:hidden` もそのまま残る
+- 閉じる代替手段: **`#modalClose` ボタン**と**背景クリック**はこの状態でも常に有効。
+  Tab を押していなければ Escape も従来どおり動作する
+- 対応しない理由: クロスオリジン iframe の仕様上の制約で、フォーカストラップでは取り返せない。
+  回避策（`window` の blur を検知してフォーカスを奪い返す / `iframe` に `tabindex="-1"` を付ける）は
+  いずれも YouTube プレイヤー自体のキーボード操作を殺してしまうため、既知の制約として扱う
 
 ---
 
@@ -167,7 +235,8 @@ images/
     portrait-01..04.jpg        ポートレート撮影
   web/
     kodomoshashinbiyori.jpg
-    rouge-rpg.jpg
+    ms-calico.jpg              Works > Web の2枚目 / Hero の data-key="web"
+    rouge-rpg.jpg              現在は未参照（差し替え前の素材として残置）
 ```
 
 ---
@@ -179,4 +248,5 @@ images/
 - お問い合わせフォーム（任意）
 - 多言語対応（EN）
 - Works の Video / Photo 点数が増えたときの遅延読み込み（`loading="lazy"` の整理）
-- Strength の facts を実績更新に合わせて見直す運用フロー
+- Capabilities の facts を実績更新に合わせて見直す運用フロー
+- `.f-num` に `min-width` を当ててカウントアップ中の幅の揺れを抑える（CSS 側の判断）

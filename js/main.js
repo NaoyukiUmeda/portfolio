@@ -26,19 +26,31 @@
    * ------------------------------------------------------------------ */
   var nav = document.getElementById('globalNav');
   if (nav) {
+    var navTicking = false;
     var syncNav = function () {
+      navTicking = false;
       nav.classList.toggle('scrolled', window.scrollY > 50);
     };
+    var requestSyncNav = function () {
+      if (navTicking) return;
+      navTicking = true;
+      window.requestAnimationFrame(syncNav);
+    };
     syncNav();
-    window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('scroll', requestSyncNav, { passive: true });
   }
 
   /* ------------------------------------------------------------------
    * 3. reveal / 10. reduced-motion 尊重
    * ------------------------------------------------------------------ */
   var reveals = document.querySelectorAll('.reveal');
+  // .works-panel は画面に入ってから入場させる（読み込み直後に再生し切らないように）。
+  // 非表示のパネルは交差しないため、タブ切替で表示されたときに初めて .in が付く
+  var revealPanels = document.querySelectorAll('.works-panel');
+
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     reveals.forEach(function (el) { el.classList.add('in'); });
+    revealPanels.forEach(function (el) { el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -49,6 +61,17 @@
       });
     }, { threshold: 0.15 });
     reveals.forEach(function (el) { io.observe(el); });
+
+    // パネルは背が高く 15% に届かない場合があるので、別オブザーバで「少しでも入ったら」判定する
+    var panelIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          panelIo.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0 });
+    revealPanels.forEach(function (el) { panelIo.observe(el); });
   }
 
   /* ------------------------------------------------------------------
@@ -56,19 +79,27 @@
    * ------------------------------------------------------------------ */
   var tabs = document.querySelectorAll('.tab');
   var panels = document.querySelectorAll('.works-panel');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var target = tab.dataset.tab;
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.classList.toggle('active', on);
-        // D-2: ARIA の選択状態を同期する
-        if (t.hasAttribute('role') || t.hasAttribute('aria-selected')) {
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-        }
-      });
-      panels.forEach(function (p) { p.classList.toggle('active', p.dataset.panel === target); });
+
+  // タブ切替の本体（Hero の .craft-link からも再利用する）
+  function activateTab(name) {
+    if (!name) return false;
+    // 一致するタブが無いときは現在の選択状態を壊さない
+    var exists = Array.prototype.some.call(tabs, function (t) { return t.dataset.tab === name; });
+    if (!exists) return false;
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === name;
+      t.classList.toggle('active', on);
+      // D-2: ARIA の選択状態を同期する
+      if (t.hasAttribute('role') || t.hasAttribute('aria-selected')) {
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
     });
+    panels.forEach(function (p) { p.classList.toggle('active', p.dataset.panel === name); });
+    return true;
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { activateTab(tab.dataset.tab); });
   });
 
   /* ------------------------------------------------------------------
@@ -217,17 +248,24 @@
   /* ------------------------------------------------------------------
    * 8. アンカーのスムーススクロール
    * ------------------------------------------------------------------ */
+  function scrollToEl(el) {
+    if (!el) return;
+    window.scrollTo({
+      top: el.offsetTop - 20,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    // .craft-link は専用ハンドラ（タブ切替 + スクロール）が処理するので二重に動かさない
+    if (a.classList.contains('craft-link')) return;
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href');
       if (!id || id.length <= 1) return;
       var el = document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      window.scrollTo({
-        top: el.offsetTop - 20,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth'
-      });
+      scrollToEl(el);
     });
   });
 
@@ -238,7 +276,7 @@
   var craftList = document.getElementById('craftList');
   var heroMedia = document.getElementById('heroMedia');
 
-  if (canHover && craftList && heroMedia) {
+  if (craftList && heroMedia) {
     var layers = Array.prototype.slice.call(heroMedia.querySelectorAll('.hero-layer'));
     var lines = Array.prototype.slice.call(craftList.querySelectorAll('.craft-line'));
 
@@ -253,14 +291,44 @@
 
     if (layers.length) {
       lines.forEach(function (line) {
-        line.addEventListener('mouseenter', function () {
+        // hover 可能な端末でだけ mouseenter を登録する
+        if (canHover) {
+          line.addEventListener('mouseenter', function () {
+            var key = line.dataset.key;
+            if (key) setHeroLayer(key);
+          });
+        }
+        // キーボードで辿ったときも背景を切り替える（端末を問わず登録）
+        line.addEventListener('focusin', function () {
           var key = line.dataset.key;
           if (key) setHeroLayer(key);
         });
       });
-      craftList.addEventListener('mouseleave', function () { setHeroLayer('default'); });
+      if (canHover) {
+        craftList.addEventListener('mouseleave', function () { setHeroLayer('default'); });
+      }
+      craftList.addEventListener('focusout', function (e) {
+        // リスト内の別行へ移っただけなら戻さない
+        if (e.relatedTarget && craftList.contains(e.relatedTarget)) return;
+        setHeroLayer('default');
+      });
     }
   }
+
+  /* ------------------------------------------------------------------
+   * 9-b. Hero の craft-link → Works の該当タブへ
+   * ------------------------------------------------------------------ */
+  var worksSection = document.getElementById('works');
+  document.querySelectorAll('.craft-link').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var target = link.dataset.targetTab;
+      var dest = worksSection || document.querySelector(link.getAttribute('href') || '#works');
+      if (!dest) return; // 飛び先が無ければ既定の動作に任せる
+      e.preventDefault();
+      activateTab(target);
+      scrollToEl(dest);
+    });
+  });
 
   /* ------------------------------------------------------------------
    * 11. モバイルナビ（ハンバーガー + ドロワー）
@@ -315,6 +383,132 @@
       }
     }
     window.addEventListener('resize', closeIfWide);
+  }
+
+  /* ------------------------------------------------------------------
+   * 12. Hero 背景のパララックス（M-2）
+   *     rAF スロットル / scroll は passive / reduced-motion では登録しない
+   * ------------------------------------------------------------------ */
+  var heroSection = document.getElementById('hero');
+  if (!prefersReducedMotion && heroSection && heroMedia) {
+    var parallaxTicking = false;
+
+    var applyParallax = function () {
+      parallaxTicking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      // Hero がビューポートから出ていたら計算しない
+      if (y > heroSection.offsetHeight) return;
+      heroMedia.style.transform = 'translate3d(0,' + (y * 0.35).toFixed(2) + 'px,0)';
+    };
+
+    var requestParallax = function () {
+      if (parallaxTicking) return;
+      parallaxTicking = true;
+      window.requestAnimationFrame(applyParallax);
+    };
+
+    applyParallax();
+    window.addEventListener('scroll', requestParallax, { passive: true });
+    window.addEventListener('resize', requestParallax, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------
+   * 13. スタッガード・リビールの添字（M-4 / .photo-item のみ）
+   *     他の繰り返し要素は CSS の :nth-child が担当する
+   * ------------------------------------------------------------------ */
+  var photoGrids = document.querySelectorAll('.photo-grid');
+  if (photoGrids.length) {
+    photoGrids.forEach(function (grid) {
+      Array.prototype.slice.call(grid.querySelectorAll('.photo-item')).forEach(function (item, i) {
+        item.style.setProperty('--reveal-i', String(i));
+      });
+    });
+  } else {
+    // グリッドが見つからない場合も添字だけは振っておく
+    document.querySelectorAll('.photo-item').forEach(function (item, i) {
+      item.style.setProperty('--reveal-i', String(i));
+    });
+  }
+
+  /* ------------------------------------------------------------------
+   * 14. 数字のカウントアップ（M-6）
+   * ------------------------------------------------------------------ */
+  var facts = document.querySelector('.facts');
+  var factNums = Array.prototype.slice.call(document.querySelectorAll('.f-num'));
+
+  function countUp(el) {
+    var raw = el.getAttribute('data-count-to');
+    if (raw === null || raw.trim() === '') return;
+    var goal = Number(raw);
+    if (!isFinite(goal)) return; // 数値でなければ既存表示のまま
+    // 元の表記が先頭ゼロを持つときだけ桁数を維持する
+    // （"05" は 2桁ゼロ埋め、"120" は途中で "014" のように見えないようゼロ埋めしない）
+    var original = el.textContent.trim();
+    var digits = /^0\d/.test(original) ? original.length : 0;
+    var render = function (v) {
+      var text = String(Math.round(v));
+      el.textContent = digits ? text.padStart(digits, '0') : text;
+    };
+    if (prefersReducedMotion) { render(goal); return; }
+
+    var duration = 1200;
+    var start = null;
+    var step = function (ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3); // ease-out
+      render(goal * eased);
+      if (p < 1) window.requestAnimationFrame(step);
+      else render(goal);
+    };
+    render(0);
+    window.requestAnimationFrame(step);
+  }
+
+  if (factNums.length) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      factNums.forEach(countUp);
+    } else {
+      var countTarget = facts || factNums[0];
+      var countIo = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          obs.unobserve(entry.target); // 一度だけ
+          factNums.forEach(countUp);
+        });
+      }, { threshold: 0.3 });
+      countIo.observe(countTarget);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * 15. スクロール進捗バー（M-7）
+   * ------------------------------------------------------------------ */
+  var scrollProgress = document.getElementById('scrollProgress');
+  var progressBar = scrollProgress ? scrollProgress.querySelector('span') : null;
+  if (progressBar) {
+    var progressTicking = false;
+
+    var applyProgress = function () {
+      progressTicking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      // 分母が 0 以下でも NaN / Infinity を出さない
+      var ratio = max > 0 ? (window.scrollY || window.pageYOffset || 0) / max : 0;
+      if (!isFinite(ratio)) ratio = 0;
+      ratio = Math.min(Math.max(ratio, 0), 1);
+      progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+    };
+
+    var requestProgress = function () {
+      if (progressTicking) return;
+      progressTicking = true;
+      window.requestAnimationFrame(applyProgress);
+    };
+
+    applyProgress();
+    window.addEventListener('scroll', requestProgress, { passive: true });
+    window.addEventListener('resize', requestProgress, { passive: true });
   }
 
   /* ------------------------------------------------------------------

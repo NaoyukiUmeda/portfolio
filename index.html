@@ -17,7 +17,7 @@
   <a href="#hero" class="nav-logo">NAO<span class="dot"></span></a>
   <nav>
     <ul class="nav-list">
-      <li><a href="#strength"><i>01</i>Strength</a></li>
+      <li><a href="#strength"><i>01</i>Capabilities</a></li>
       <li><a href="#works"><i>02</i>Works</a></li>
       <li><a href="#about"><i>03</i>About</a></li>
     </ul>
@@ -26,11 +26,12 @@
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="navDrawer">
     <span></span><span></span>
   </button>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 </header>
 
 <div class="nav-drawer" id="navDrawer" hidden>
   <ul class="nav-drawer-list">
-    <li><a href="#strength"><i>01</i>Strength</a></li>
+    <li><a href="#strength"><i>01</i>Capabilities</a></li>
     <li><a href="#works"><i>02</i>Works</a></li>
     <li><a href="#about"><i>03</i>About</a></li>
     <li><a href="#contact"><i>04</i>Contact</a></li>
@@ -44,7 +45,7 @@
     <div class="hero-layer" data-key="music" style="background-image:url('images/hero.jpg');"></div>
     <div class="hero-layer" data-key="video" style="background-image:url('https://img.youtube.com/vi/SKv0SR1hNc4/maxresdefault.jpg');"></div>
     <div class="hero-layer" data-key="photo" style="background-image:url('images/photo/kodomo-02.jpg');"></div>
-    <div class="hero-layer" data-key="web" style="background-image:url('images/web/rouge-rpg.jpg');"></div>
+    <div class="hero-layer" data-key="web" style="background-image:url('images/web/ms-calico.jpg');"></div>
     <div class="hero-layer" data-key="code" style="background-image:url('images/about.jpg');"></div>
   </div>
   <div class="hero-scrim"></div>
@@ -52,33 +53,43 @@
     <p class="hero-eyebrow"><span class="mark"></span>Creative × Engineering — 福井 / Tokyo</p>
     <ul class="craft-list" id="craftList">
       <li class="craft-line" data-key="music">
-        <span class="craft-idx">01</span>
-        <span class="craft-name">MUSIC</span>
-        <span class="craft-jp">作詞・作曲・バンド</span>
+        <a class="craft-link" href="#works" data-target-tab="music">
+          <span class="craft-idx">01</span>
+          <span class="craft-name">MUSIC</span>
+          <span class="craft-jp">作詞・作曲・バンド</span>
+        </a>
       </li>
       <li class="craft-line" data-key="video">
-        <span class="craft-idx">02</span>
-        <span class="craft-name">VIDEO</span>
-        <span class="craft-jp">MV・広告・ウェディング</span>
+        <a class="craft-link" href="#works" data-target-tab="video">
+          <span class="craft-idx">02</span>
+          <span class="craft-name">VIDEO</span>
+          <span class="craft-jp">MV・広告・ウェディング</span>
+        </a>
       </li>
       <li class="craft-line" data-key="photo">
-        <span class="craft-idx">03</span>
-        <span class="craft-name">PHOTO</span>
-        <span class="craft-jp">人物・商品・イベント</span>
+        <a class="craft-link" href="#works" data-target-tab="photo">
+          <span class="craft-idx">03</span>
+          <span class="craft-name">PHOTO</span>
+          <span class="craft-jp">人物・商品・イベント</span>
+        </a>
       </li>
       <li class="craft-line" data-key="web">
-        <span class="craft-idx">04</span>
-        <span class="craft-name">WEB</span>
-        <span class="craft-jp">デザイン・コーディング</span>
+        <a class="craft-link" href="#works" data-target-tab="web">
+          <span class="craft-idx">04</span>
+          <span class="craft-name">WEB</span>
+          <span class="craft-jp">デザイン・コーディング</span>
+        </a>
       </li>
       <li class="craft-line" data-key="code">
-        <span class="craft-idx">05</span>
-        <span class="craft-name">CODE</span>
-        <span class="craft-jp">開発・PM</span>
+        <a class="craft-link" href="#works" data-target-tab="web">
+          <span class="craft-idx">05</span>
+          <span class="craft-name">CODE</span>
+          <span class="craft-jp">開発・PM</span>
+        </a>
       </li>
     </ul>
     <div class="hero-foot">
-      <h1 class="hero-claim">5つの領域を、<b>ひとりで</b>。<br>企画から実装まで、分業なしで届ける。</h1>
+      <h1 class="hero-claim">音楽・映像・写真・Web・開発。<br>企画から実装まで<b>一人で</b>手がけています。</h1>
       <p class="hero-motto">人生を遊ぶ。</p>
     </div>
   </div>
@@ -119,66 +130,41 @@
 <!-- Strength -->
 <section id="strength" class="section strength">
   <div class="section-head reveal">
-    <span class="section-num">01 / Strength</span>
-    <h2 class="section-title">尖っている<br>ところ</h2>
-    <p class="section-lead">「できることが多い」ではなく、「渡さずに済む」。<br>ひとりの中で企画・制作・実装がつながっていることが、いちばんの武器です。</p>
+    <span class="section-num">01 / Capabilities</span>
+    <h2 class="section-title">Capabilities</h2>
+    <p class="section-lead">音楽・映像・写真・Web・開発の5領域を、企画から実装まで一人で手がけています。</p>
   </div>
 
   <div class="strength-list">
     <article class="strength-item reveal">
       <span class="s-num">01</span>
       <div class="s-body">
-        <h3>分業しないから、ブレない。</h3>
-        <p>企画・音楽・撮影・編集・デザイン・実装。通常なら3〜5社に分かれる工程を、ひとりで通します。伝言ゲームが起きないぶん、最初に決めた狙いがそのまま最後まで残ります。</p>
-        <ul class="s-tags">
-          <li>Planning</li>
-          <li>Direction</li>
-          <li>Production</li>
-          <li>Implementation</li>
-        </ul>
+        <h3>企画から実装まで一人で担当</h3>
+        <p>企画・音楽・撮影・編集・デザイン・実装を通して行います。工程間で引き継ぎが発生しないため、最初に決めた方針がそのまま最後まで残ります。</p>
       </div>
     </article>
 
     <article class="strength-item reveal">
       <span class="s-num">02</span>
       <div class="s-body">
-        <h3>商業の現場で通った映像と写真。</h3>
-        <p>湘南美容クリニックのYouTube、ワーナーミュージック関連アーティストのショートMV、ウェディング映像。写真は人物・商品・イベントまで。趣味の延長ではなく、納品条件のある仕事として重ねてきました。</p>
-        <ul class="s-tags">
-          <li>MV</li>
-          <li>Ad・YouTube</li>
-          <li>Wedding</li>
-          <li>Portrait</li>
-          <li>Product</li>
-        </ul>
+        <h3>映像・写真の商業案件</h3>
+        <p>湘南美容クリニックのYouTube、ワーナーミュージック関連アーティストのショートMV、ウェディング映像。写真は人物・商品・イベントに対応しています。</p>
       </div>
     </article>
 
     <article class="strength-item reveal">
       <span class="s-num">03</span>
       <div class="s-body">
-        <h3>大規模サービスの開発を知っている。</h3>
-        <p>スカパー、LINE、トヨタイムズ、ホットペッパー。プログラマー / PM として改修・推進に従事。「見た目だけ良くて運用できない」を避けられるのは、作る側と運ぶ側の両方にいたからです。</p>
-        <ul class="s-tags">
-          <li>Programmer</li>
-          <li>PM</li>
-          <li>Frontend</li>
-          <li>Operation</li>
-        </ul>
+        <h3>大規模サービスの開発</h3>
+        <p>スカパー、トヨタイムズ、ホットペッパー、LINE。プログラマー / PM として改修・推進に従事してきました。</p>
       </div>
     </article>
 
     <article class="strength-item reveal">
       <span class="s-num">04</span>
       <div class="s-body">
-        <h3>人を集めた実績が、音楽側にある。</h3>
-        <p>福井テレビ新番組のテーマソング起用、音楽フェス「ミリオンロック」出演、ツアーファイナルの自主企画で120人動員。届ける導線まで自分で設計してきた経験が、そのまま制作の判断基準になっています。</p>
-        <ul class="s-tags">
-          <li>Songwriting</li>
-          <li>Live</li>
-          <li>Booking</li>
-          <li>Promotion</li>
-        </ul>
+        <h3>音楽制作とライブ活動</h3>
+        <p>福井テレビ新番組のテーマソング起用、音楽フェス「ミリオンロック」出演。ツアーファイナルの自主企画では120人を動員しました。</p>
       </div>
     </article>
   </div>
@@ -194,25 +180,25 @@
       <li>実装</li>
       <li>運用</li>
     </ol>
-    <p class="chain-note">— この一本を、途中で誰にも渡さない。</p>
+    <p class="chain-note">企画から運用まで一貫して対応します。</p>
   </div>
 
   <div class="facts reveal">
     <div class="fact">
-      <span class="f-num">05</span>
+      <span class="f-num" data-count-to="5">05</span>
       <span class="f-label">Fields<em>音楽・映像・写真・Web・開発</em></span>
     </div>
     <div class="fact">
-      <span class="f-num">120</span>
+      <span class="f-num" data-count-to="120">120</span>
       <span class="f-label">Audience<em>自主企画ライブ動員</em></span>
     </div>
     <div class="fact">
-      <span class="f-num">04</span>
+      <span class="f-num" data-count-to="4">04</span>
       <span class="f-label">Major Services<em>大規模サービス開発に参画</em></span>
     </div>
     <div class="fact">
-      <span class="f-num">01</span>
-      <span class="f-label">Person<em>企画から実装まで完結</em></span>
+      <span class="f-num" data-count-to="1">01</span>
+      <span class="f-label">Person<em>企画から実装まで一人で担当</em></span>
     </div>
   </div>
 </section>
@@ -343,14 +329,14 @@
         </div>
         <div class="web-meta"><h3>こどもしゃしんびより<i class="fa-solid fa-arrow-up-right-from-square"></i></h3><p>子ども撮影サービス / Design・Coding</p></div>
       </a>
-      <a class="web-card" href="https://www.rouge-rpg.com/" target="_blank" rel="noopener">
+      <a class="web-card" href="https://ms-calico.pages.dev/" target="_blank" rel="noopener">
         <div class="web-frame">
-          <div class="web-bar"><span></span><span></span><span></span><em>rouge-rpg.com</em></div>
+          <div class="web-bar"><span></span><span></span><span></span><em>ms-calico.pages.dev</em></div>
           <div class="web-screen">
-            <img src="images/web/rouge-rpg.jpg" alt="rouge-rpg.com" loading="lazy">
+            <img src="images/web/ms-calico.jpg" alt="ms-calico.pages.dev" loading="lazy">
           </div>
         </div>
-        <div class="web-meta"><h3>Rouge Roppongi<i class="fa-solid fa-arrow-up-right-from-square"></i></h3><p>店舗サイト / Design・Coding</p></div>
+        <div class="web-meta"><h3>Ms. CALICO<i class="fa-solid fa-arrow-up-right-from-square"></i></h3><p>アパレルブランドサイト / Design・Coding</p></div>
       </a>
     </div>
     <p class="works-note">エンジニアとして スカパー / LINE / トヨタイムズ / ホットペッパー の改修・推進業務にも従事。</p>
@@ -413,8 +399,8 @@
 <section id="contact" class="section contact">
   <div class="contact-inner reveal">
     <span class="section-num">04 / Contact</span>
-    <h2 class="contact-title">一本で<br>つくれます。</h2>
-    <p class="contact-lead">映像だけ、写真だけ、サイトだけ。もちろん一部でも。<br>お仕事のご依頼・ご相談は SNS のDMよりお気軽に。</p>
+    <h2 class="contact-title">Contact</h2>
+    <p class="contact-lead">映像・写真・Web、いずれか一部のみのご依頼も承ります。<br>お仕事のご相談は SNS のDMよりお気軽にどうぞ。</p>
     <a class="contact-btn" href="https://www.instagram.com/nao_thingsinlife/" target="_blank" rel="noopener">
       <i class="fa-brands fa-instagram"></i>
       <span>@nao_thingsinlife</span>
