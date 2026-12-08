@@ -1,0 +1,2 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+:root{--card-bg:#fafafa;--card-ink:#171918;--card-muted:#646a67;--card-line:#d7dcd8;--card-accent:#245bff;--card-font-display:'Barlow Condensed','Arial Narrow',sans-serif;--card-font-jp:'DM Sans','Noto Sans JP',sans-serif;--card-header-height:76px;--card-ease:cubic-bezier(.22,1,.36,1);--page-pad:clamp(20px,5vw,80px)}

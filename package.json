@@ -1,0 +1,1 @@
+{"name":"naoyuki-nfc-card","private":true,"type":"module","engines":{"node":">=24 <25"},"scripts":{"build":"node tools/build-card.mjs --mode=preview","build:production":"node tools/build-card.mjs --mode=production","preview":"node tools/serve.mjs","test":"node --test tests/card/*.test.mjs","test:unit":"node --test tests/card/*.test.mjs"}}

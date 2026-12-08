@@ -1,0 +1,91 @@
+{
+  "profile": {
+    "nameJa": "梅田尚亨",
+    "nameLatin": "NaoyukiUmeda",
+    "headline": "クリエイター / システム開発",
+    "motto": "人生を遊ぶ。",
+    "bio": "映像、写真、音楽、Web。そして、体験をつくるシステム開発。好きなことを通じて、人と人がつながるきっかけをつくっています。",
+    "location": "Fukui → Tokyo"
+  },
+  "contacts": {
+    "lineUrl": null,
+    "instagramUrl": "https://www.instagram.com/nao_thingsinlife/"
+  },
+  "hero": {
+    "posterMobile": "/card/assets/hero/poster-mobile.jpg",
+    "posterDesktop": "/card/assets/hero/poster-desktop.jpg",
+    "videoMobile": "/card/assets/hero/hero-mobile.mp4",
+    "videoDesktop": "/card/assets/hero/hero-desktop.mp4"
+  },
+  "services": [
+    {
+      "id": "development",
+      "title": "GOLMORE",
+      "label": "システム開発",
+      "summary": "ゴルフを、もっとつながる体験に。",
+      "description": "ゴルフを通じた交流や、コンペを楽しむためのサービス。アイデアを、使えるサービスへ。",
+      "offerings": [
+        "Webサービス・アプリ開発",
+        "企画・設計・実装",
+        "サービスづくりの相談"
+      ],
+      "publication": "demo"
+    },
+    {
+      "id": "creative",
+      "title": "CREATIVE",
+      "label": "クリエイティブ",
+      "summary": "つくることで、伝わるものを。",
+      "description": "映像・写真・音楽・Web。企画から表現、実装まで、領域を越えて手がけています。",
+      "offerings": [
+        "映像・写真",
+        "音楽",
+        "Webデザイン"
+      ],
+      "publication": "published-existing"
+    },
+    {
+      "id": "wellness",
+      "title": "WELLNESS",
+      "label": "健康・腸活",
+      "summary": "健やかな毎日も、楽しむために。",
+      "description": "予防医学・腸活アドバイザーとして、健康や腸活、日々の生活習慣についての相談を。",
+      "offerings": [
+        "腸活・生活習慣",
+        "健康についての情報",
+        "毎日の過ごし方"
+      ],
+      "publication": "demo"
+    }
+  ],
+  "interests": [
+    {
+      "title": "ゴルフ",
+      "en": "GOLF"
+    },
+    {
+      "title": "ダーツ",
+      "en": "DARTS"
+    },
+    {
+      "title": "音楽",
+      "en": "MUSIC"
+    },
+    {
+      "title": "カメラ",
+      "en": "CAMERA"
+    },
+    {
+      "title": "ボウリング",
+      "en": "BOWLING"
+    }
+  ],
+  "ideas": [
+    {
+      "title": "好きなことから、新しい体験へ。",
+      "summary": "コミュニティ、メディア、ものづくり。これから取り組みたいことも、少しずつ。",
+      "status": "構想中",
+      "publication": "demo"
+    }
+  ]
+}
