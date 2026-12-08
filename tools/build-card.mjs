@@ -13,7 +13,7 @@ export async function buildCard({mode='preview',baseUrl=null,outDir='dist'}={}) 
   await mkdir(resolve(out,'card/assets'),{recursive:true});
   for(const name of ['index.html','css','js','images']) await cp(resolve(root,name),resolve(out,name),{recursive:true});
   await cp(resolve(root,'assets/card'),resolve(out,'card/assets'),{recursive:true});
-  const styles=await Promise.all(['tokens','card'].map(n=>readFile(resolve(root,'src/card/styles/'+n+'.css'),'utf8')));
+  const styles=await Promise.all(['tokens','card','motion'].map(n=>readFile(resolve(root,'src/card/styles/'+n+'.css'),'utf8')));
   await writeFile(resolve(out,'card/assets/card.css'),styles.join('\n'));
   await cp(resolve(root,'src/card/client'),resolve(out,'card/assets'),{recursive:true});
   await writeFile(resolve(out,'card/index.html'),renderCard(content));
