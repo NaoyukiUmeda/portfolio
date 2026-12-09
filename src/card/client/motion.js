@@ -45,7 +45,10 @@ export function initMotion({root,motionQuery}) {
     }
     if(introRect){
       const p=introProgress(introRect,viewport,headerHeight);
-      for(let i=0;i<3;i++)set(intro,`--ink-${i}`,`${range(p,i*.22,.48+i*.22)*100}%`);
+      for(let i=0;i<3;i++){
+        const ink=range(p,i*.22,.48+i*.22);
+        set(intro,`--ink-${i}`,`${ink*100}%`);set(intro,`--row-${i}`,ink);
+      }
       set(intro,'--intro-line',range(p,.05,.95));
     }
     for(const {el,rect} of measured){

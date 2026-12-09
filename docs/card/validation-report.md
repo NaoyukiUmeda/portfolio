@@ -1,5 +1,14 @@
 # NFC card mock validation
 
+## Intro and neutral palette update — 2026-12-09
+
+- Replaced the introductory paragraph layout with three editorial rows: CREATE / PLAY / CONNECT, Japanese captions and an accessible heading.
+- Preserved scroll-driven ink and added a slight horizontal settle with line accents.
+- Changed the page background to pure white, creative and idea surfaces to cool grays, and dark sections to neutral black. Removed the warm cream page palette.
+- Live 390px preview verified ink progression (97% / 51% / 5%) and body background `rgb(255,255,255)`. Desktop preview verified the large type and separate Japanese captions.
+- Navigation proportions adjusted to keep the Japanese labels on one line.
+- Unit tests: 15 passing. Real mobile hardware remains unverified.
+
 ## Completion preview — 2026-12-09
 
 - Added an early personal introduction using the existing profile and landscape photographs.
