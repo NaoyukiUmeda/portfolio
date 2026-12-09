@@ -4,12 +4,12 @@ import {clamp, range, sceneProgress, introProgress} from './scroll-values.js';
 export function initMotion({root,motionQuery}) {
   const html=document.documentElement;
   const hero=root.querySelector('.hero'),intro=root.querySelector('.intro'),header=root.querySelector('.site-header');
-  const scenes=[...root.querySelectorAll('.feature-visual,.creative-gallery,.wellness-image,.about-photo,.contact')];
+  const scenes=[...root.querySelectorAll('.feature-visual,.creative-gallery,.wellness-image,.about-photo,.meet-photo,.idea-card,.contact')];
   const elements=[...root.querySelectorAll('.reveal')];
   let frame=0,observer=null,resizeObserver=null,enabled=false;
 
   // 見出しの読み上げは一つに保ち、表示用の文字だけに時間差を付けます。
-  for(const title of root.querySelectorAll('.section-title,.contact-title')) {
+  for(const title of root.querySelectorAll('.section-title,.contact-title,.meet-title')) {
     const lines=title.innerHTML.split(/<br\s*\/?\s*>/i).map(line=>{
       const probe=document.createElement('span');probe.innerHTML=line;return probe.textContent;
     });
@@ -23,7 +23,7 @@ export function initMotion({root,motionQuery}) {
       return mask;
     }));
   }
-  for(const selector of ['.creative-gallery > *','.interest-tag','.creative-row']) {
+  for(const selector of ['.creative-gallery > *','.interest-tag','.creative-row','.hobby-card']) {
     root.querySelectorAll(selector).forEach((el,index)=>el.style.setProperty('--item-index',index));
   }
   const progress=document.createElement('span');progress.className='reading-progress';progress.setAttribute('aria-hidden','true');header?.append(progress);

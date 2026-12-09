@@ -1,0 +1,20 @@
+export function renderMeet(c,e) {
+ return `<section class="meet section-wrap" id="about">
+  <div class="meet-visual reveal"><figure class="meet-photo"><img src="/images/about.jpg" alt="梅田尚亨のプロフィール写真" loading="lazy" width="720" height="960"><figcaption>NAOYUKI UMEDA / TOKYO, JP</figcaption></figure><figure class="meet-inset"><img src="/images/hero.jpg" alt="既存ポートフォリオの風景写真" loading="lazy" width="560" height="400"></figure><span class="meet-seal" aria-hidden="true">PLAY.<br>CREATE.<br>CONNECT.</span></div>
+  <div class="meet-copy"><p class="section-label reveal">The person behind</p><h2 class="meet-title display reveal">HELLO,<br>I’M NAO.</h2><p class="meet-jp reveal">つくるのも、<br>遊ぶのも、本気で。</p><div class="meet-bio reveal">${c.profile.introduction.map(p=>`<p>${e(p)}</p>`).join('')}</div><div class="meet-facts reveal"><div><span>NAME</span><strong>梅田尚亨 <small>なお</small></strong></div><div><span>ROOTS</span><strong>福井 → 東京</strong></div><div><span>MY FIELDS</span><strong>クリエイティブ / 開発 / 健康・腸活</strong></div></div><nav class="meet-links reveal" aria-label="話したいこと"><a href="#interests">一緒に遊ぶ <span>↗</span></a><a href="#creative">一緒につくる <span>↗</span></a><a href="#wellness">健康の話 <span>↗</span></a></nav></div>
+ </section>`;
+}
+
+export function renderInterests(c,e) {
+ return `<section class="off-duty" id="interests"><div class="section-wrap"><div class="off-duty-heading"><div class="reveal"><p class="section-label">Beyond work / More about me</p><h2 class="off-duty-title display">OFF DUTY.</h2><p class="off-duty-jp">一緒に、楽しもう。</p></div><p class="off-duty-note reveal">仕事の話だけじゃなくて。<br>好きなことから、仲良くなれたら。</p></div>
+ <div class="hobby-rail reveal" id="hobby-rail" role="list" tabindex="0" aria-label="趣味の写真カード。横にスクロールできます">${c.interests.map((i,index)=>`<article class="hobby-card" role="listitem"><div class="hobby-picture mood-sprite" style="--mood-x:${i.x}%;--mood-y:${i.y}%" role="img" aria-label="${e(i.title)}のイメージ写真"><span class="hobby-number">0${index+1}</span><span class="hobby-en display">${e(i.en)}</span></div><div class="hobby-copy"><h3>${e(i.title)}</h3><p>${e(i.invitation)}</p></div></article>`).join('')}</div>
+ <div class="hobby-bottom"><p>好きなこと、ひとつでも一緒なら。<br class="mobile-break">気軽に声をかけてね。</p><div class="hobby-controls" aria-label="趣味カードの操作"><span class="hobby-count"><span data-hobby-current>01</span> <i>/</i> 05</span><button type="button" data-hobby-prev aria-label="前の趣味へ" aria-controls="hobby-rail">←</button><button type="button" data-hobby-next aria-label="次の趣味へ" aria-controls="hobby-rail">→</button></div></div></div></section>`;
+}
+
+export function renderNow(c,e) {
+ return `<section class="now section-wrap" id="now"><div class="now-heading reveal"><div><p class="section-label">Currently exploring</p><h2 class="now-title display">NOW & NEXT.</h2></div><p>最近のこと。<br>これからのこと。</p></div><div class="now-list">${c.updates.map((item,index)=>`<a class="now-row reveal" href="${e(item.href)}"><span class="now-index">0${index+1}</span><div class="now-row-title"><span class="now-status">${e(item.status)}</span><h3>${e(item.title)}</h3></div><div class="now-row-copy"><strong>${e(item.headline)}</strong><p>${e(item.description)}</p></div><span class="now-arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>`;
+}
+
+export function renderIdeas(c,e) {
+ return `<section class="idea-section section-wrap" id="ideas"><div class="ideas-heading reveal"><p class="section-label">Ideas in progress</p><h2 class="ideas-title display">WHAT IF?</h2><p>「こんなのあったら」を、<br>次のかたちに。</p></div><div class="idea-grid">${c.ideas.map((idea,index)=>`<article class="idea-card idea-${index} reveal"><div class="idea-art" aria-hidden="true"><span class="idea-art-word display">${['PLAY','MAKE','LIVE'][index]}</span><span class="idea-orbit orbit-a"></span><span class="idea-orbit orbit-b"></span><span class="idea-orbit orbit-c"></span></div><div class="idea-meta"><span>IDEA 0${index+1}</span><span>${e(idea.status)}</span></div><h3>${e(idea.title)}</h3><p>${e(idea.summary)}</p></article>`).join('')}</div><p class="ideas-note">まだ構想中のことも。<br>「それ、面白そう」から一緒につくれたら。</p></section>`;
+}

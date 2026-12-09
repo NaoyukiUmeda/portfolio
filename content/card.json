@@ -1,91 +1,145 @@
-{
-  "profile": {
-    "nameJa": "梅田尚亨",
-    "nameLatin": "NaoyukiUmeda",
-    "headline": "クリエイター / システム開発",
-    "motto": "人生を遊ぶ。",
-    "bio": "映像、写真、音楽、Web。そして、体験をつくるシステム開発。好きなことを通じて、人と人がつながるきっかけをつくっています。",
-    "location": "Fukui → Tokyo"
-  },
-  "contacts": {
-    "lineUrl": null,
-    "instagramUrl": "https://www.instagram.com/nao_thingsinlife/"
-  },
-  "hero": {
-    "posterMobile": "/card/assets/hero/poster-mobile.jpg",
-    "posterDesktop": "/card/assets/hero/poster-desktop.jpg",
-    "videoMobile": "/card/assets/hero/hero-mobile.mp4",
-    "videoDesktop": "/card/assets/hero/hero-desktop.mp4"
-  },
-  "services": [
-    {
-      "id": "development",
-      "title": "GOLMORE",
-      "label": "システム開発",
-      "summary": "ゴルフを、もっとつながる体験に。",
-      "description": "ゴルフを通じた交流や、コンペを楽しむためのサービス。アイデアを、使えるサービスへ。",
-      "offerings": [
-        "Webサービス・アプリ開発",
-        "企画・設計・実装",
-        "サービスづくりの相談"
-      ],
-      "publication": "demo"
-    },
-    {
-      "id": "creative",
-      "title": "CREATIVE",
-      "label": "クリエイティブ",
-      "summary": "つくることで、伝わるものを。",
-      "description": "映像・写真・音楽・Web。企画から表現、実装まで、領域を越えて手がけています。",
-      "offerings": [
-        "映像・写真",
-        "音楽",
-        "Webデザイン"
-      ],
-      "publication": "published-existing"
-    },
-    {
-      "id": "wellness",
-      "title": "WELLNESS",
-      "label": "健康・腸活",
-      "summary": "健やかな毎日も、楽しむために。",
-      "description": "予防医学・腸活アドバイザーとして、健康や腸活、日々の生活習慣についての相談を。",
-      "offerings": [
-        "腸活・生活習慣",
-        "健康についての情報",
-        "毎日の過ごし方"
-      ],
-      "publication": "demo"
-    }
-  ],
-  "interests": [
-    {
-      "title": "ゴルフ",
-      "en": "GOLF"
-    },
-    {
-      "title": "ダーツ",
-      "en": "DARTS"
-    },
-    {
-      "title": "音楽",
-      "en": "MUSIC"
-    },
-    {
-      "title": "カメラ",
-      "en": "CAMERA"
-    },
-    {
-      "title": "ボウリング",
-      "en": "BOWLING"
-    }
-  ],
-  "ideas": [
-    {
-      "title": "好きなことから、新しい体験へ。",
-      "summary": "コミュニティ、メディア、ものづくり。これから取り組みたいことも、少しずつ。",
-      "status": "構想中",
-      "publication": "demo"
-    }
-  ]
-}
+{
+  "profile": {
+    "nameJa": "梅田尚亨",
+    "nameLatin": "NaoyukiUmeda",
+    "headline": "クリエイター / システム開発",
+    "motto": "人生を遊ぶ。",
+    "bio": "映像、写真、音楽、Web。そして、体験をつくるシステム開発。好きなことを通じて、人と人がつながるきっかけをつくっています。",
+    "location": "Fukui → Tokyo",
+    "introduction": [
+      "福井出身、東京で活動している、なおです。写真・映像・音楽と、Webやアプリの開発。好きなことを、いろんな形にしています。",
+      "ゴルフを通じて人がつながる「GOLMORE」も開発中。一緒に遊ぶ人も、つくる仲間も、気軽につながれたらうれしいです。"
+    ]
+  },
+  "contacts": {
+    "lineUrl": null,
+    "instagramUrl": "https://www.instagram.com/nao_thingsinlife/"
+  },
+  "hero": {
+    "posterMobile": "/card/assets/hero/poster-mobile.jpg",
+    "posterDesktop": "/card/assets/hero/poster-desktop.jpg",
+    "videoMobile": "/card/assets/hero/hero-mobile.mp4",
+    "videoDesktop": "/card/assets/hero/hero-desktop.mp4"
+  },
+  "services": [
+    {
+      "id": "development",
+      "title": "GOLMORE",
+      "label": "システム開発",
+      "summary": "ゴルフを、もっとつながる体験に。",
+      "description": "ゴルフを通じた交流や、コンペを楽しむためのサービス。アイデアを、使えるサービスへ。",
+      "offerings": [
+        "Webサービス・アプリ開発",
+        "企画・設計・実装",
+        "サービスづくりの相談"
+      ],
+      "publication": "demo"
+    },
+    {
+      "id": "creative",
+      "title": "CREATIVE",
+      "label": "クリエイティブ",
+      "summary": "つくることで、伝わるものを。",
+      "description": "映像・写真・音楽・Web。企画から表現、実装まで、領域を越えて手がけています。",
+      "offerings": [
+        "映像・写真",
+        "音楽",
+        "Webデザイン"
+      ],
+      "publication": "published-existing"
+    },
+    {
+      "id": "wellness",
+      "title": "WELLNESS",
+      "label": "健康・腸活",
+      "summary": "健やかな毎日も、楽しむために。",
+      "description": "予防医学・腸活アドバイザーとして、健康や腸活、日々の生活習慣についての相談を。",
+      "offerings": [
+        "腸活・生活習慣",
+        "健康についての情報",
+        "毎日の過ごし方"
+      ],
+      "publication": "demo"
+    }
+  ],
+  "interests": [
+    {
+      "title": "ゴルフ",
+      "en": "GOLF",
+      "invitation": "ラウンドも練習も、ご一緒できたら。",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "title": "ダーツ",
+      "en": "DARTS",
+      "invitation": "気軽に一緒に投げられる人、ぜひ。",
+      "x": 50,
+      "y": 0
+    },
+    {
+      "title": "音楽",
+      "en": "MUSIC",
+      "invitation": "好きな音楽の話も、一緒につくる話も。",
+      "x": 100,
+      "y": 0
+    },
+    {
+      "title": "カメラ",
+      "en": "CAMERA",
+      "invitation": "撮影のお誘いも、一緒につくる相談も。",
+      "x": 0,
+      "y": 100
+    },
+    {
+      "title": "ボウリング",
+      "en": "BOWLING",
+      "invitation": "気軽に遊びに行ける仲間も。",
+      "x": 50,
+      "y": 100
+    }
+  ],
+  "ideas": [
+    {
+      "title": "趣味が、出会いの入口に。",
+      "summary": "ゴルフ、ダーツ、音楽。好きなことを一緒に楽しむきっかけや、コミュニティをつくっていきたい。",
+      "status": "構想中",
+      "publication": "demo"
+    },
+    {
+      "title": "つくる仲間と、小さく始める。",
+      "summary": "「こんなのあったらいいな」を、Webやアプリ、映像や音楽で。一緒に形にするものづくりを。",
+      "status": "構想中",
+      "publication": "demo"
+    },
+    {
+      "title": "健康を、もっと身近な話題に。",
+      "summary": "予防医学や腸活の情報を、日常の言葉で。健康に関心がある人と、気軽に話せるきっかけを。",
+      "status": "構想中",
+      "publication": "demo"
+    }
+  ],
+  "updates": [
+    {
+      "title": "GOLMORE",
+      "status": "開発中",
+      "headline": "ゴルフのつながりを、つくる。",
+      "description": "交流からコンペまで。ゴルフを楽しむサービスを企画・開発しています。",
+      "href": "#development"
+    },
+    {
+      "title": "CREATIVE WORKS",
+      "status": "制作・活動",
+      "headline": "表現を、少しずつ更新。",
+      "description": "写真・映像・音楽・Web。これまでの作品と、これからつくりたいもの。",
+      "href": "#creative"
+    },
+    {
+      "title": "WELLNESS",
+      "status": "活動紹介",
+      "headline": "健やかな毎日を、考える。",
+      "description": "予防医学・腸活を入口に、日々の生活習慣や健康について話せるきっかけを。",
+      "href": "#wellness"
+    }
+  ]
+}

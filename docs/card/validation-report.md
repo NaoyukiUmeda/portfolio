@@ -1,5 +1,16 @@
 # NFC card mock validation
 
+## Completion preview — 2026-12-09
+
+- Added an early personal introduction using the existing profile and landscape photographs.
+- Added five photo-based hobby cards, native horizontal scrolling, previous/next controls and keyboard arrows.
+- Added three current activity entries and three explicitly conceptual idea notes.
+- Generated one generic six-image mood sheet and encoded a 225 KB WebP atlas for hobbies and wellness.
+- Kept provisional copy and generated imagery disclosed in the footer; LINE remains pending.
+- Live preview: 390px photo/profile layout, hobby navigation advancing to 02, wellness atlas, recent activity and idea sections verified. No console errors captured.
+- 320/390/768/1440px widths: no document horizontal overflow. At 1440px all five hobby cards fit; carousel controls hide. At 768px adjusted the Japanese heading size and added a sticky portrait.
+- Existing 15 tests passed. Build and static anchor/asset checks passed. Physical mobile devices remain unverified.
+
 ## Scroll motion update — 2026-12-09
 
 - Hero縮小・角丸、背景の視差、名前のフェードを追加。
