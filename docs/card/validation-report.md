@@ -1,5 +1,13 @@
 # NFC card mock validation
 
+## Coordinated blue palette and header — 2026-12-09
+
+- Intro background changed to pale blue gray `#edf3fa`, with navy `#19344f` type and blue accents.
+- Header now follows the background under its lower edge: hero, intro, white content, gray creative, and dark hobby/contact surfaces. Text and background switch together.
+- Live mobile and desktop intro verified: header and section both `rgb(237,243,250)`. Creative: both `rgb(243,244,246)`. Dark hobby section: both `rgb(17,19,24)`, with light header text.
+- 320/390/1440px browser widths checked without document horizontal overflow. No console errors captured.
+- 17 tests pass, including header contrast changes and direct section entry before scrolling. Preview build passes.
+
 ## Intro and neutral palette update — 2026-12-09
 
 - Replaced the introductory paragraph layout with three editorial rows: CREATE / PLAY / CONNECT, Japanese captions and an accessible heading.
