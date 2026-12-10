@@ -1,3 +1,13 @@
+# Latest information update — 2026-12-10
+
+- Supersedes the older preview notes below: LINE is configured; services now include owner-confirmed engagements, GOLMORE full responsibility and free gut-health consultation.
+- Upcoming event verified in the supplied CRM social-events page: 2026-12-27 18:00 JST, 実験室飲み会, LINK（新宿）. Current listing is a snapshot, not an automatic CRM feed.
+- 19 tests pass, including event expiry at the end of the event day in JST and invalid date handling. Build passes; 28 unique IDs and 52 local image references validated. AE sources excluded from web deployment.
+- Local 320/390/1440 widths show no horizontal overflow. ChoMirai image, qualification/free label, engagement list and event date/venue inspected. No console errors captured.
+- Cloudflare deployment b6704bb7 ready, 2026-12-10 04:53:56 UTC. Live engagement list, free consultation and event fields verified.
+- AE source script/JPEG footage prepared. JSX parses, but AE execution is not verified. App startup approval timed out. Current hero remains the previous non-AE photo montage.
+- Physical devices and the final domain remain unconfirmed.
+
 # NFC card mock validation
 
 ## Coordinated blue palette and header — 2026-12-09

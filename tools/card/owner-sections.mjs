@@ -1,7 +1,7 @@
 export function renderDevelopment(c,e) {
  const d=c.development;
  if(!d) return '';
- return `<section class="section-wrap service build-service" id="development"><div class="service-heading reveal"><div><p class="section-label">Creative engineering</p><h2 class="build-title display">BUILD &<br>CREATE.</h2><p class="section-jp">${e(d.summary)}</p></div><span class="pill">Web・アプリ開発</span></div><p class="build-lead reveal">${e(d.description)}</p><div class="build-grid">${d.offerings.map((o,i)=>`<article class="build-card reveal"><span class="build-number">0${i+1}</span><h3>${e(o.title)}</h3><p>${e(o.description)}</p></article>`).join('')}</div><div class="service-cta reveal"><a class="primary-link" href="${e(c.contacts.lineUrl)}" target="_blank" rel="noopener noreferrer">つくりたいものを相談する <span aria-hidden="true">↗</span></a><p>内容・料金は個別にご相談ください。</p></div></section>`;
+ return `<section class="section-wrap service build-service" id="development"><div class="service-heading reveal"><div><p class="section-label">Creative engineering</p><h2 class="build-title display">BUILD &<br>CREATE.</h2><p class="section-jp">${e(d.summary)}</p></div><span class="pill">Web・アプリ開発</span></div><p class="build-lead reveal">${e(d.description)}</p><div class="build-grid">${d.offerings.map((o,i)=>`<article class="build-card reveal"><span class="build-number">0${i+1}</span><h3>${e(o.title)}</h3><p>${e(o.description)}</p></article>`).join('')}</div>${renderEngagements(c,e)}<div class="service-cta reveal"><a class="primary-link" href="${e(c.contacts.lineUrl)}" target="_blank" rel="noopener noreferrer">つくりたいものを相談する <span aria-hidden="true">↗</span></a><p>内容・料金は個別にご相談ください。</p></div></section>`;
 }
 
 export function renderStory(c,e) {
@@ -19,4 +19,15 @@ export function renderEvent(c,e,media) {
  const ps=(c.photos||[]).filter(p=>p.group==='event');
  if(!ps.length) return '';
  return `<aside class="event-note" id="events"><div class="collection-heading reveal"><p class="small-label">PLAY TOGETHER</p><h3>楽しさを、共有する。</h3><p>趣味も、イベントも。初めての人も、経験を重ねた人も、一緒に楽しめるきっかけをつくっていきたい。</p></div><div class="event-gallery">${ps.map(p=>`<div class="reveal">${media(p)}</div>`).join('')}</div><p class="event-caption">実験室飲み会の一場面</p></aside>`;
+}
+
+export function renderEngagements(c,e) {
+ const items=c.development?.engagements||[];
+ if(!items.length) return '';
+ return `<div class="engagements reveal"><p class="section-label">Selected engagements</p><h3>業務委託での参画実績</h3><div class="engagement-list">${items.map(item=>`<div class="engagement-row"><strong>${e(item.title)}</strong><span>${e(item.scope)}</span></div>`).join('')}</div><p class="engagement-note">各案件に業務委託として参画。</p></div>`;
+}
+
+export function renderUpcomingEvents(c,e) {
+ const events=(c.events||[]).filter(item=>item.startsAt).slice().sort((a,b)=>a.startsAt.localeCompare(b.startsAt));
+ return `<section class="upcoming section-wrap" id="upcoming-events"><div class="upcoming-heading reveal"><p class="section-label">Let's get together</p><h2 class="upcoming-title display">UPCOMING.</h2><p>次は、ここで会おう。</p></div><div class="upcoming-list">${events.map(item=>{const date=new Date(item.startsAt);const parts=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);const part=k=>parts.find(p=>p.type===k)?.value||'';return `<article class="upcoming-row reveal" data-event-until="${e(item.startsAt.slice(0,10)+'T23:59:59+09:00')}"><div class="upcoming-date"><span>${part('month')} / ${part('day')}</span><small>${date.getUTCFullYear()} · ${part('weekday')} · ${part('hour')}:${part('minute')}</small></div><div class="upcoming-content"><span class="upcoming-status">${e(item.status)}</span><h3>${e(item.title)}</h3><p>${e(item.location)}</p></div><a class="text-link" href="${e(item.url)}" target="_blank" rel="noopener noreferrer">${e(item.cta)} <span aria-hidden="true">↗</span></a></article>`;}).join('')}</div><p class="events-empty" data-events-empty${events.length?' hidden':''}>次の開催情報は準備中です。気になるイベントは、LINEで気軽に聞いてください。</p></section>`;
 }

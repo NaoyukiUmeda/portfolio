@@ -1,3 +1,4 @@
+import {initEvents} from './events.js';
 import {initHeader} from './header.js';
 import {initHero} from './hero.js';
 import {initDetails} from './details.js';
@@ -13,3 +14,5 @@ initMotion({root:document,motionQuery});
 initHobbies({root:document,motionQuery});
 let toastTimer;
 document.addEventListener('click',e=>{const trigger=e.target.closest('[data-toast]');if(!trigger)return;const toast=document.querySelector('.toast');toast.textContent=trigger.dataset.toast;toast.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('visible'),3000);});
+
+initEvents(document);

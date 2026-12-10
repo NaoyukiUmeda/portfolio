@@ -35,7 +35,8 @@
       ],
       "publication": "demo",
       "url": "https://golmore.com",
-      "status": "開発中"
+      "status": "開発中",
+      "role": "企画・開発・運用をすべて担当"
     },
     {
       "id": "creative",
@@ -61,7 +62,15 @@
         "オンライン相談に対応",
         "腸活・生活習慣の相談"
       ],
-      "publication": "demo"
+      "publication": "demo",
+      "qualification": "腸活アドバイザー資格保有",
+      "consultationFee": "無料",
+      "media": {
+        "name": "ChoMirai",
+        "url": "https://chomirai.com",
+        "image": "/card/assets/wellness/chomirai-consultation.webp",
+        "logo": "/card/assets/wellness/chomirai-logo.svg"
+      }
     }
   ],
   "interests": [
@@ -365,6 +374,44 @@
         "title": "写真・映像まで",
         "description": "Webサイトやサービスに必要な素材も。人物・店舗の撮影から、動画編集まで対応します。"
       }
+    ],
+    "engagements": [
+      {
+        "title": "スカパー！",
+        "scope": "HP改修"
+      },
+      {
+        "title": "LINE・Yahoo合併",
+        "scope": "人事システム作成"
+      },
+      {
+        "title": "NTT DATA",
+        "scope": "基盤移行"
+      },
+      {
+        "title": "トヨタイムズ",
+        "scope": "HP刷新"
+      },
+      {
+        "title": "ホットペッパービューティー",
+        "scope": "HP刷新"
+      }
     ]
+  },
+  "events": [
+    {
+      "id": "experiment-lab-20261227",
+      "title": "実験室飲み会",
+      "startsAt": "2026-12-27T18:00:00+09:00",
+      "location": "LINK（新宿）",
+      "status": "開催予定",
+      "url": "https://line.me/ti/p/J4pQMYIcD2",
+      "cta": "詳細をLINEで聞く"
+    }
+  ],
+  "eventSource": {
+    "mode": "snapshot",
+    "checkedAt": "2026-12-10",
+    "description": "人脈管理の開催カレンダーで確認した開催予定。自動同期は未接続。"
   }
 }

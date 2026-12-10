@@ -1,4 +1,4 @@
-import {renderDevelopment,renderStory,renderPhotoCollections,renderEvent} from './owner-sections.mjs';
+import {renderDevelopment,renderStory,renderPhotoCollections,renderEvent,renderUpcomingEvents} from './owner-sections.mjs';
 import {renderMeet,renderInterests,renderNow,renderIdeas} from './sections.mjs';
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={
@@ -43,7 +43,7 @@ ${renderDevelopment(c,e)}
 <section class="section-wrap service" id="golmore"><div class="service-heading reveal"><div><p class="section-label">Digital experiences</p><h2 class="section-title display">GOLMORE</h2><p class="section-jp">ゴルフを、もっとつながる体験に。</p></div><span class="pill">開発中 / 自社サービス</span></div>
 <div class="feature-visual reveal image-reveal"><div class="golf-backdrop"></div><div class="golf-ring"></div><div class="golf-ring"></div><div class="golf-stage-copy"><span>MORE GOLF.</span><span>MORE</span><span>CONNECTIONS.</span><small>GOLMORE / PLAY TOGETHER</small></div><div class="device" aria-label="GOLMOREの仮の画面イメージ"><div class="device-inner"><div class="device-status">GOLMORE — UI CONCEPT</div><div class="device-brand">GOLMORE</div><div class="device-sub">ゴルフを、もっとつながる体験に。</div><div class="course-art"><div class="fairway"></div><div class="bunker"></div><div class="golf-flag"></div></div><div class="device-card">次のラウンドを、一緒に。</div><div class="device-card">つながる / 楽しむ / 記録する</div></div></div><span class="sample-label">サービス画面は仮イメージ</span></div>
 <div class="service-info reveal"><div class="service-copy"><h3>好きなスポーツから、<br>新しいつながりを。</h3><p>${e(c.services[0].description)}</p></div><ul class="offerings">${c.services[0].offerings.map(x=>'<li>'+e(x)+'</li>').join('')}</ul></div>
-<div class="service-cta reveal"><a class="primary-link" href="${e(c.services[0].url)}" target="_blank" rel="noopener noreferrer">GOLMOREの紹介を見る <span aria-hidden="true">↗</span></a><p>現在開発中。詳しい紹介は公式LPへ。</p></div>
+<p class="golmore-role reveal">${e(c.services[0].role)}</p><div class="service-cta reveal"><a class="primary-link" href="${e(c.services[0].url)}" target="_blank" rel="noopener noreferrer">GOLMOREの紹介を見る <span aria-hidden="true">↗</span></a><p>現在開発中。詳しい紹介は公式LPへ。</p></div>
 ${detail('development-details','GOLMOREについて','<p>ゴルフを始めて知った楽しさを、もっと多くの人に届けたい。初めての人も、経験者も、ゴルフを通じてつながれるきっかけをつくりたいと考えています。</p><p style="margin-top:16px">コンペやゴルフイベントを主催する方にも、コンペ管理ツールとして使ってもらいたいサービスです。</p>')}
 </section>
 <section class="creative"><div class="section-wrap service" id="creative"><div class="service-heading reveal"><div><p class="section-label">Creative practice</p><h2 class="section-title display">CREATIVE</h2><p class="section-jp">つくることで、伝わるものを。</p></div></div>
@@ -60,14 +60,16 @@ ${detail('creative-music','音楽の活動について','<p>バンド活動を�
 ${renderEvent(c,e,media)}
 </div></section>
 <section class="section-wrap service wellness" id="wellness"><div class="service-heading reveal"><div><p class="section-label">Everyday wellbeing</p><h2 class="section-title display">WELLNESS</h2><p class="section-jp">健やかな毎日も、楽しむために。</p></div></div>
-<div class="wellness-layout"><figure class="wellness-image reveal image-reveal" style="margin:0"><div class="wellness-mood mood-sprite" role="img" aria-label="ヨーグルトと果物を並べた朝食のイメージ"></div><span class="sample-label">WELLNESS / IMAGE VISUAL</span></figure><div class="service-info reveal"><div><h3 class="wellness-heading">健康・腸活</h3><p class="small-label" style="letter-spacing:.02em;margin-bottom:16px">予防医学・腸活アドバイザー</p><p class="body-copy">${e(c.services[2].description)}</p></div><ul class="offerings">${c.services[2].offerings.map(x=>'<li>'+e(x)+'</li>').join('')}</ul></div></div>
+<div class="wellness-layout"><figure class="wellness-image reveal image-reveal" style="margin:0"><img class="wellness-media-image" src="${e(c.services[2].media.image)}" alt="ChoMiraiのメディアイメージ。生活習慣について相談する一場面" loading="lazy" width="1376" height="768"><img class="wellness-media-logo" src="${e(c.services[2].media.logo)}" alt="ChoMirai" loading="lazy" width="400" height="100"><span class="sample-label">CHOMIRAI / MEDIA VISUAL</span></figure><div class="service-info reveal"><div><h3 class="wellness-heading">健康・腸活</h3><div class="wellness-credentials"><span>${e(c.services[2].qualification)}</span><span>相談${e(c.services[2].consultationFee)}</span></div><p class="body-copy">${e(c.services[2].description)}</p></div><ul class="offerings">${c.services[2].offerings.map(x=>'<li>'+e(x)+'</li>').join('')}</ul></div></div>
 ${detail('wellness-details','相談の流れ','<div class="detail-grid"><div class="detail-mini"><h4>01 / LINEで連絡</h4><p>腸活や生活習慣について、気になっていることを送ってください。</p></div><div class="detail-mini"><h4>02 / 一緒に話す</h4><p>オンライン相談にも対応しています。普段の生活や、気になっていることから話しましょう。</p></div><div class="detail-mini"><h4>03 / 日々の習慣を考える</h4><p>趣味も毎日も、長く楽しんでいくために。生活習慣について一緒に考えます。</p></div></div>')}
 <div class="service-cta reveal"><a class="primary-link" href="${e(c.contacts.lineUrl)}" target="_blank" rel="noopener noreferrer">腸活・生活習慣を相談する <span aria-hidden="true">↗</span></a></div>
 </section>
+<div class="section-wrap wellness-media-link"><a class="text-link" href="${e(c.services[2].media.url)}" target="_blank" rel="noopener noreferrer">腸活メディア ChoMiraiを見る <span aria-hidden="true">↗</span></a></div>
 ${renderInterests(c,e)}
+${renderUpcomingEvents(c,e)}
 ${renderNow(c,e)}
 ${renderIdeas(c,e)}
-<footer class="contact"><div class="section-wrap"><p class="section-label" style="color:#b5c4b3;margin-bottom:30px">Say hello</p><h2 class="contact-title display reveal">LET’S<br>CONNECT.</h2><p class="contact-copy">仕事の話も、次の遊びの話も。<br>まずは、気軽に話そう。</p>${socials(c,true)}<div class="footer-line"><span>© NaoyukiUmeda</span><a href="#top">BACK TO TOP</a></div><p class="mock-notice">PREVIEW — ご本人提供の写真・活動情報と既存ポートフォリオを使用。<br>ゴルフ・ダーツ・ボウリングと健康の画像はイメージ素材、GOLMOREの端末画面はUIコンセプトです。</p></div></footer>
+<footer class="contact"><div class="section-wrap"><p class="section-label" style="color:#b5c4b3;margin-bottom:30px">Say hello</p><h2 class="contact-title display reveal">LET’S<br>CONNECT.</h2><p class="contact-copy">仕事の話も、次の遊びの話も。<br>まずは、気軽に話そう。</p>${socials(c,true)}<div class="footer-line"><span>© NaoyukiUmeda</span><a href="#top">BACK TO TOP</a></div><p class="mock-notice">PREVIEW — ご本人提供の写真・活動情報と既存ポートフォリオを使用。<br>ゴルフ・ダーツ・ボウリングはイメージ素材。健康セクションはChoMiraiのメディア画像、GOLMOREの端末画面はUIコンセプトです。</p></div></footer>
 </main><dialog id="card-media-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span id="dialog-title">作品</span><button type="button" class="dialog-close" aria-label="作品を閉じる">×</button></div><div class="dialog-media"></div><div class="dialog-caption"></div></dialog><div class="toast" role="status" aria-live="polite"></div>
 <script type="module" src="/card/assets/index.js"></script></body></html>`;
 }

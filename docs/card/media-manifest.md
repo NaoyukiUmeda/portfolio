@@ -18,3 +18,12 @@
 - Live photo does not identify which performer is the owner. Laboratory event captions do not claim a specific planning/hosting/photography role.
 - Original portfolio files remain unchanged. The existing public portfolio is not redeployed.
 - Only golf, darts, bowling and wellness continue to use generated illustrative imagery; music/camera cards use owner-supplied photos.
+
+## Service information update — 2026-12-10
+
+- The owner confirmed contract participation in Sky PerfecTV website renovation, the LINE/Yahoo merger HR system, NTT DATA infrastructure migration, Toyota Times website renewal and Hot Pepper Beauty website renewal. No dates, technical stack, leadership role or metrics were added.
+- The owner confirmed responsibility for all GOLMORE planning, development and operations.
+- The owner confirmed a gut-health advisor qualification and free consultations. The exact credential issuer was not supplied and is not claimed.
+- Wellness media image and logo copied from the existing GutMedia/ChoMirai public assets: `public/images/chomirai/consultation.webp` (plus a retained brain/gut image) and `public/brand/chomirai/v1/logo-horizontal-no-tagline.svg`. These are media imagery, not a client outcome or a photo of the advisor.
+- The upcoming event list contains a verified snapshot from the CRM calendar; automatic CRM synchronization is not connected.
+- AE script and JPEG sources are prepared. AE execution/rendering remains unverified because the app startup approval timed out. Existing hero MP4 files have not been replaced with an unverified render.
