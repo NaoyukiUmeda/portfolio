@@ -9,7 +9,8 @@ test('preview renders the supplied LINE contact', async () => {
   assert.equal(content.contacts.lineUrl, 'https://line.me/ti/p/J4pQMYIcD2');
   assert.equal(content.contacts.instagramUrl, 'https://www.instagram.com/nao_thingsinlife/');
   const html = render.renderCard(content);
-  assert.equal((html.match(/href="https:\/\/line\.me\/ti\/p\/J4pQMYIcD2"/g) || []).length, 2);
+  assert.equal((html.match(/aria-label="LINEでつながる"/g) || []).length, 2);
+  assert.ok(html.includes('つくりたいものを相談する'));
   assert.doesNotMatch(html, /LINEは準備中/);
   assert.doesNotMatch(html, /href="#"/);
 });

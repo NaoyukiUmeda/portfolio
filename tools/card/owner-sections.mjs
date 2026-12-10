@@ -1,0 +1,22 @@
+export function renderDevelopment(c,e) {
+ const d=c.development;
+ if(!d) return '';
+ return `<section class="section-wrap service build-service" id="development"><div class="service-heading reveal"><div><p class="section-label">Creative engineering</p><h2 class="build-title display">BUILD &<br>CREATE.</h2><p class="section-jp">${e(d.summary)}</p></div><span class="pill">Web・アプリ開発</span></div><p class="build-lead reveal">${e(d.description)}</p><div class="build-grid">${d.offerings.map((o,i)=>`<article class="build-card reveal"><span class="build-number">0${i+1}</span><h3>${e(o.title)}</h3><p>${e(o.description)}</p></article>`).join('')}</div><div class="service-cta reveal"><a class="primary-link" href="${e(c.contacts.lineUrl)}" target="_blank" rel="noopener noreferrer">つくりたいものを相談する <span aria-hidden="true">↗</span></a><p>内容・料金は個別にご相談ください。</p></div></section>`;
+}
+
+export function renderStory(c,e) {
+ if(!c.photos) return '';
+ return `<section class="origin section-wrap" id="story"><figure class="origin-visual reveal image-reveal"><img src="/card/assets/photos/live.webp" alt="ステージ側から見たライブの演奏と客席" loading="lazy" width="1800" height="1200"><figcaption>MUSIC / THE STARTING POINT</figcaption></figure><div class="origin-copy reveal"><p class="section-label">Where it all began</p><h2>原点は、<br>心が動く瞬間。</h2><p>音楽とバンド活動を通じて、福井テレビや音楽フェス「ミリオンロック」への出演も経験しました。</p><p>自分たちの演奏で、目の前の人の感情が動く。その瞬間を見ることが、何よりうれしかった。</p><p>「明日も頑張ろう」と思えるきっかけをつくりたい。写真も、映像も、サービスづくりも。その思いを大切にしています。</p></div></section>`;
+}
+
+export function renderPhotoCollections(c,e,media) {
+ if(!c.photos) return '';
+ const groups=[['business','BUSINESS','ビジネス・プロフィール','Webサイトや事業紹介に必要な、人物・チームの写真。'],['celebration','CELEBRATION','七五三・記念撮影','晴れの日の姿も、ふとした表情も。'],['family','FAMILY','出張こども・家族撮影','お子さまの成長と、一緒に過ごす時間を。']];
+ return `<div class="photo-collections">${groups.map(([id,en,title,copy])=>{const ps=c.photos.filter(p=>p.group===id);return `<article class="photo-collection" id="photos-${id}"><div class="collection-heading reveal"><p class="small-label">${en}</p><h3>${title}</h3><p>${copy}</p></div><div class="collection-grid">${ps.slice(0,3).map((p,i)=>`<div class="collection-item reveal${i===0?' collection-featured':''}">${media(p)}<p class="work-caption">${e(p.title)}</p></div>`).join('')}</div>${ps.length>3?`<details class="detail-block" data-card-details><summary>この撮影の写真をもっと見る <span aria-hidden="true">＋</span></summary><div class="detail-content works-grid">${ps.slice(3).map(p=>`<div class="work-item">${media(p)}</div>`).join('')}</div></details>`:''}</article>`;}).join('')}</div>`;
+}
+
+export function renderEvent(c,e,media) {
+ const ps=(c.photos||[]).filter(p=>p.group==='event');
+ if(!ps.length) return '';
+ return `<aside class="event-note" id="events"><div class="collection-heading reveal"><p class="small-label">PLAY TOGETHER</p><h3>楽しさを、共有する。</h3><p>趣味も、イベントも。初めての人も、経験を重ねた人も、一緒に楽しめるきっかけをつくっていきたい。</p></div><div class="event-gallery">${ps.map(p=>`<div class="reveal">${media(p)}</div>`).join('')}</div><p class="event-caption">実験室飲み会の一場面</p></aside>`;
+}

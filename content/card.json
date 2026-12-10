@@ -2,13 +2,13 @@
   "profile": {
     "nameJa": "梅田尚亨",
     "nameLatin": "NaoyukiUmeda",
-    "headline": "クリエイター / システム開発",
-    "motto": "人生を遊ぶ。",
-    "bio": "映像、写真、音楽、Web。そして、体験をつくるシステム開発。好きなことを通じて、人と人がつながるきっかけをつくっています。",
+    "headline": "クリエイター / Web・アプリ開発",
+    "motto": "人生を、もっと楽しもう。",
+    "bio": "Web・アプリ開発を中心に、写真・映像の撮影と編集まで。ものづくりを通じて、楽しさを共有するきっかけをつくっています。",
     "location": "Fukui → Tokyo",
     "introduction": [
-      "福井出身、東京で活動している、なおです。写真・映像・音楽と、Webやアプリの開発。好きなことを、いろんな形にしています。",
-      "ゴルフを通じて人がつながる「GOLMORE」も開発中。一緒に遊ぶ人も、つくる仲間も、気軽につながれたらうれしいです。"
+      "福井出身、東京で活動する梅田尚亨です。なお、と呼んでください。Web・アプリ開発を中心に、写真・映像の撮影と編集まで手がけています。",
+      "つくるのも、遊ぶのも、本気で。初めての人も、経験を重ねた人も、一緒に楽しめるきっかけをつくっていきたいと思っています。"
     ]
   },
   "contacts": {
@@ -27,24 +27,26 @@
       "title": "GOLMORE",
       "label": "システム開発",
       "summary": "ゴルフを、もっとつながる体験に。",
-      "description": "ゴルフを通じた交流や、コンペを楽しむためのサービス。アイデアを、使えるサービスへ。",
+      "description": "自分が知ったゴルフの面白さを、もっと多くの人へ。初心者がゴルフに触れるきっかけと、コンペを楽しむ体験をつくりたい。その思いから開発しているサービスです。",
       "offerings": [
-        "Webサービス・アプリ開発",
-        "企画・設計・実装",
-        "サービスづくりの相談"
+        "ゴルフを楽しむ人へ",
+        "コンペ・イベント主催者へ",
+        "コンペ管理ツールとして"
       ],
-      "publication": "demo"
+      "publication": "demo",
+      "url": "https://golmore.com",
+      "status": "開発中"
     },
     {
       "id": "creative",
       "title": "CREATIVE",
       "label": "クリエイティブ",
       "summary": "つくることで、伝わるものを。",
-      "description": "映像・写真・音楽・Web。企画から表現、実装まで、領域を越えて手がけています。",
+      "description": "ビジネスプロフィールや店舗の写真・紹介動画から、七五三・お子さま・家族の記念撮影まで。撮影から編集まで対応しています。",
       "offerings": [
-        "映像・写真",
-        "音楽",
-        "Webデザイン"
+        "撮影から編集まで",
+        "東京近郊を中心に全国対応",
+        "交通費別途・料金個別相談"
       ],
       "publication": "published-existing"
     },
@@ -53,11 +55,11 @@
       "title": "WELLNESS",
       "label": "健康・腸活",
       "summary": "健やかな毎日も、楽しむために。",
-      "description": "予防医学・腸活アドバイザーとして、健康や腸活、日々の生活習慣についての相談を。",
+      "description": "好きなことを、長く楽しんでいくために。自分の健康も大切にしたいという思いから、腸活や日々の生活習慣についての相談を受けています。",
       "offerings": [
-        "腸活・生活習慣",
-        "健康についての情報",
-        "毎日の過ごし方"
+        "LINEから相談",
+        "オンライン相談に対応",
+        "腸活・生活習慣の相談"
       ],
       "publication": "demo"
     }
@@ -82,14 +84,16 @@
       "en": "MUSIC",
       "invitation": "好きな音楽の話も、一緒につくる話も。",
       "x": 100,
-      "y": 0
+      "y": 0,
+      "image": "/card/assets/photos/live.webp"
     },
     {
       "title": "カメラ",
       "en": "CAMERA",
       "invitation": "撮影のお誘いも、一緒につくる相談も。",
       "x": 0,
-      "y": 100
+      "y": 100,
+      "image": "/card/assets/photos/profile.webp"
     },
     {
       "title": "ボウリング",
@@ -125,14 +129,14 @@
       "status": "開発中",
       "headline": "ゴルフのつながりを、つくる。",
       "description": "交流からコンペまで。ゴルフを楽しむサービスを企画・開発しています。",
-      "href": "#development"
+      "href": "#golmore"
     },
     {
-      "title": "CREATIVE WORKS",
+      "title": "WEB & APP",
       "status": "制作・活動",
-      "headline": "表現を、少しずつ更新。",
-      "description": "写真・映像・音楽・Web。これまでの作品と、これからつくりたいもの。",
-      "href": "#creative"
+      "headline": "開発から、写真・映像まで。",
+      "description": "サービスづくりや業務改善、必要な素材の制作もまとめて相談できます。",
+      "href": "#development"
     },
     {
       "title": "WELLNESS",
@@ -141,5 +145,226 @@
       "description": "予防医学・腸活を入口に、日々の生活習慣や健康について話せるきっかけを。",
       "href": "#wellness"
     }
-  ]
+  ],
+  "photos": [
+    {
+      "id": "business-portrait",
+      "source": "M2_01711-1.jpg",
+      "group": "business",
+      "kind": "photo",
+      "title": "ビジネスポートレート",
+      "cover": "/card/assets/photos/business-portrait.webp",
+      "width": 1800,
+      "height": 1201
+    },
+    {
+      "id": "business-team",
+      "source": "M4200030-1.jpg",
+      "group": "business",
+      "kind": "photo",
+      "title": "ビジネス集合写真",
+      "cover": "/card/assets/photos/business-team.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "business-walk",
+      "source": "M4208447-1.jpg",
+      "group": "business",
+      "kind": "photo",
+      "title": "屋外でのビジネス撮影",
+      "cover": "/card/assets/photos/business-walk.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "celebration-moment",
+      "source": "M4100455-1.jpg",
+      "group": "celebration",
+      "kind": "photo",
+      "title": "七五三・ふとした笑顔",
+      "cover": "/card/assets/photos/celebration-moment.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "celebration-full",
+      "source": "M4100512-1.jpg",
+      "group": "celebration",
+      "kind": "photo",
+      "title": "七五三・晴れ着の全身写真",
+      "cover": "/card/assets/photos/celebration-full.webp",
+      "width": 1800,
+      "height": 1800
+    },
+    {
+      "id": "celebration-candy",
+      "source": "M4106414-1.jpg",
+      "group": "celebration",
+      "kind": "photo",
+      "title": "七五三・千歳飴と一緒に",
+      "cover": "/card/assets/photos/celebration-candy.webp",
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "id": "celebration-close",
+      "source": "M4106321-1.jpg",
+      "group": "celebration",
+      "kind": "photo",
+      "title": "七五三・抱っこのひととき",
+      "cover": "/card/assets/photos/celebration-close.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "family-smile",
+      "source": "M4102586-1.jpg",
+      "group": "family",
+      "kind": "photo",
+      "title": "出張こども撮影・笑顔のひととき",
+      "cover": "/card/assets/photos/family-smile.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "family-sofa",
+      "source": "M4203694-1.jpg",
+      "group": "family",
+      "kind": "photo",
+      "title": "出張家族撮影・ソファでの一枚",
+      "cover": "/card/assets/photos/family-sofa.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "family-three",
+      "source": "M4203831-1.jpg",
+      "group": "family",
+      "kind": "photo",
+      "title": "家族の記念写真",
+      "cover": "/card/assets/photos/family-three.webp",
+      "width": 1800,
+      "height": 1800
+    },
+    {
+      "id": "baby-close",
+      "source": "M4109231-1.jpg",
+      "group": "family",
+      "kind": "photo",
+      "title": "赤ちゃんのポートレート",
+      "cover": "/card/assets/photos/baby-close.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "baby-arms",
+      "source": "M4200223-1.jpg",
+      "group": "family",
+      "kind": "photo",
+      "title": "抱っこされている赤ちゃん",
+      "cover": "/card/assets/photos/baby-arms.webp",
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "id": "family-outdoor",
+      "source": "M4200575-1.jpg",
+      "group": "family",
+      "kind": "photo",
+      "title": "屋外での出張撮影",
+      "cover": "/card/assets/photos/family-outdoor.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "lab-people",
+      "source": "M4209550-1.webp",
+      "group": "event",
+      "kind": "photo",
+      "title": "実験室飲み会・集まって楽しむ時間",
+      "cover": "/card/assets/photos/lab-people.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "lab-colors",
+      "source": "M4209527-1.webp",
+      "group": "event",
+      "kind": "photo",
+      "title": "実験室飲み会・色鮮やかな試験管",
+      "cover": "/card/assets/photos/lab-colors.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "lab-detail",
+      "source": "M4209537-1.webp",
+      "group": "event",
+      "kind": "photo",
+      "title": "実験室飲み会・会場の一場面",
+      "cover": "/card/assets/photos/lab-detail.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "live",
+      "source": "IMG_1976.jpeg",
+      "group": "personal",
+      "kind": "photo",
+      "title": "ステージと客席が写るライブの一場面",
+      "cover": "/card/assets/photos/live.webp",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "id": "night-sky",
+      "source": "DSC09316.webp",
+      "group": "personal",
+      "kind": "photo",
+      "title": "星空と夜の道路",
+      "cover": "/card/assets/photos/night-sky.webp",
+      "width": 1536,
+      "height": 1025
+    },
+    {
+      "id": "sky",
+      "source": "IMG_3624.webp",
+      "group": "personal",
+      "kind": "photo",
+      "title": "飛行機から見た空と雲",
+      "cover": "/card/assets/photos/sky.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "profile",
+      "source": "DSC00141.webp",
+      "group": "personal",
+      "kind": "photo",
+      "title": "カメラを構える梅田尚亨",
+      "cover": "/card/assets/photos/profile.webp",
+      "width": 1024,
+      "height": 1536
+    }
+  ],
+  "development": {
+    "title": "BUILD & CREATE.",
+    "summary": "つくりたいサービスを、形に。",
+    "description": "Web・アプリの開発から、日々の業務改善まで。必要な写真や紹介動画の撮影・編集も含めて、一貫して相談できます。",
+    "offerings": [
+      {
+        "title": "Web・アプリ開発",
+        "description": "自分のサービスやアプリをつくりたい。アイデアの相談から、設計・実装まで。"
+      },
+      {
+        "title": "業務改善",
+        "description": "日々の作業を、もっと使いやすく。今の仕事の流れを聞きながら、改善する方法を考えます。"
+      },
+      {
+        "title": "写真・映像まで",
+        "description": "Webサイトやサービスに必要な素材も。人物・店舗の撮影から、動画編集まで対応します。"
+      }
+    ]
+  }
 }
