@@ -26,10 +26,12 @@
 3. Connect `EVENTS_DB` to `relation_log_crm` only after the required confirmation for new sensitive-system access.
 4. Build and upload the static website after the live endpoint returns the approved public projection.
 
-State on 2026-12-10: Worker code and variables deployed; D1 connection pending confirmation. Website source is wired to the endpoint; live website remains on the previous snapshot until activation.
+Activated on 2026-12-10 after explicit owner approval of the D1 binding. Public API and website are live. Static website deployment: `5e088bae`, 2026-12-10 05:47:14 UTC.
 
 ## Validation
 
-27 unit tests pass, including fixed fields/workspace/JST date, invalid dates, non-GET rejection, generic DB failures, Worker execution context, polling updates, cancellation, failure cleanup, visibility pause and recovery. Preview build passes. Live integration acceptance follows the D1 connection.
+27 unit tests pass, including fixed fields/workspace/JST date, invalid dates, non-GET rejection, generic DB failures, Worker execution context, polling updates, cancellation, failure cleanup, visibility pause and recovery. Preview build passes.
+
+Live integration verified: API returns the approved event projection, website reaches `data-events-state="ready"` with the matching event and the supplied LINE link, and no browser console errors were captured. The live record is the 2026-12-27 18:00 JST laboratory drinking event at LINK (Shinjuku). Widths 320/390/1440 show no horizontal overflow; mobile inquiry target is 44px high. Changes/cancellation were tested with fixtures; the real CRM event was not modified for testing. Physical devices remain untested.
 
 The CRM service, its authentication and its existing deployment are unchanged.
