@@ -1,11 +1,11 @@
 {
   "url": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/",
-  "checkedAt": "2026-12-10T07:21:52.137Z",
+  "checkedAt": "2026-12-10T08:35:09.293Z",
   "viewports": [
     {
       "width": 320,
       "overflow": false,
-      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-mobile-ae.mp4",
+      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-mobile-ae-r2.mp4",
       "duration": 18,
       "videoWidth": 720,
       "videoHeight": 1280,
@@ -28,7 +28,7 @@
     {
       "width": 390,
       "overflow": false,
-      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-mobile-ae.mp4",
+      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-mobile-ae-r2.mp4",
       "duration": 18,
       "videoWidth": 720,
       "videoHeight": 1280,
@@ -51,7 +51,7 @@
     {
       "width": 1440,
       "overflow": false,
-      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-desktop-ae.mp4",
+      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-desktop-ae-r2.mp4",
       "duration": 18,
       "videoWidth": 1280,
       "videoHeight": 720,

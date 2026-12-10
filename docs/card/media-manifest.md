@@ -34,3 +34,11 @@
 - Six supplied photographs and two newly authorized city-video excerpts are used. Provenance, timings, control route and validation are in `ae-showreel.md`.
 - The site uses `hero-mobile-ae.mp4` / `hero-desktop-ae.mp4` and matching AE-derived posters: 18 seconds, 24fps, silent loops.
 - Event synchronization remains live as recorded in `event-sync.md`; this media update does not alter it.
+
+## Photo reel revision R2 — 2026-12-10
+
+- Expanded the hero from six to eighteen owner-supplied photographs, retaining one supplied city-video excerpt per aspect ratio. Eighteen distinct photos plus the opening-photo return and one video make twenty cuts.
+- Replaced long wipes with rhythmic cuts, short decelerating photo movement and four six-frame traveling transitions. The final video is still 18 seconds at 24fps, silent.
+- New cache-safe media URLs are `hero-mobile-ae-r2.mp4` / `hero-desktop-ae-r2.mp4` and `poster-*-ae-r2.jpg`.
+- The editable AEP retains the previous version; current masters are in `04_PHOTO_R2_MASTER`. All eighteen JPEGs and both MV excerpts are included under `assets/card/ae/source/` and excluded from Web deployment.
+- Native AE editing/rendering used the AE MCP. Final production, recovery and verification details are in `ae-photo-revision.md`.

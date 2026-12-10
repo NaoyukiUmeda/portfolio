@@ -1,0 +1,162 @@
+[
+  {
+    "name": "night-sky",
+    "frames": 30,
+    "transition": "cut",
+    "i": 0,
+    "start": 0,
+    "duration": 1.25
+  },
+  {
+    "name": "live",
+    "frames": 15,
+    "transition": "snap",
+    "i": 1,
+    "start": 1.25,
+    "duration": 0.625
+  },
+  {
+    "name": "lab-detail",
+    "frames": 15,
+    "transition": "cut",
+    "i": 2,
+    "start": 1.875,
+    "duration": 0.625
+  },
+  {
+    "name": "lab-people",
+    "frames": 30,
+    "transition": "cut",
+    "i": 3,
+    "start": 2.5,
+    "duration": 1.25
+  },
+  {
+    "name": "lab-colors",
+    "frames": 18,
+    "transition": "cut",
+    "i": 4,
+    "start": 3.75,
+    "duration": 0.75
+  },
+  {
+    "name": "city",
+    "frames": 36,
+    "transition": "push",
+    "i": 5,
+    "start": 4.5,
+    "duration": 1.5
+  },
+  {
+    "name": "business-walk",
+    "frames": 30,
+    "transition": "cut",
+    "i": 6,
+    "start": 6,
+    "duration": 1.25
+  },
+  {
+    "name": "business-portrait",
+    "frames": 18,
+    "transition": "cut",
+    "i": 7,
+    "start": 7.25,
+    "duration": 0.75
+  },
+  {
+    "name": "celebration-full",
+    "frames": 30,
+    "transition": "push",
+    "i": 8,
+    "start": 8,
+    "duration": 1.25
+  },
+  {
+    "name": "celebration-candy",
+    "frames": 15,
+    "transition": "cut",
+    "i": 9,
+    "start": 9.25,
+    "duration": 0.625
+  },
+  {
+    "name": "celebration-close",
+    "frames": 15,
+    "transition": "cut",
+    "i": 10,
+    "start": 9.875,
+    "duration": 0.625
+  },
+  {
+    "name": "celebration-moment",
+    "frames": 24,
+    "transition": "cut",
+    "i": 11,
+    "start": 10.5,
+    "duration": 1
+  },
+  {
+    "name": "family-sofa",
+    "frames": 30,
+    "transition": "push",
+    "i": 12,
+    "start": 11.5,
+    "duration": 1.25
+  },
+  {
+    "name": "baby-arms",
+    "frames": 15,
+    "transition": "cut",
+    "i": 13,
+    "start": 12.75,
+    "duration": 0.625
+  },
+  {
+    "name": "baby-close",
+    "frames": 15,
+    "transition": "cut",
+    "i": 14,
+    "start": 13.375,
+    "duration": 0.625
+  },
+  {
+    "name": "family-three",
+    "frames": 18,
+    "transition": "cut",
+    "i": 15,
+    "start": 14,
+    "duration": 0.75
+  },
+  {
+    "name": "family-outdoor",
+    "frames": 18,
+    "transition": "cut",
+    "i": 16,
+    "start": 14.75,
+    "duration": 0.75
+  },
+  {
+    "name": "family-smile",
+    "frames": 27,
+    "transition": "cut",
+    "i": 17,
+    "start": 15.5,
+    "duration": 1.125
+  },
+  {
+    "name": "sky",
+    "frames": 21,
+    "transition": "push",
+    "i": 18,
+    "start": 16.625,
+    "duration": 0.875
+  },
+  {
+    "name": "night-sky",
+    "frames": 12,
+    "transition": "snap",
+    "i": 19,
+    "start": 17.5,
+    "duration": 0.5
+  }
+]

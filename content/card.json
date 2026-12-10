@@ -16,10 +16,10 @@
     "instagramUrl": "https://www.instagram.com/nao_thingsinlife/"
   },
   "hero": {
-    "posterMobile": "/card/assets/hero/poster-mobile-ae.jpg",
-    "posterDesktop": "/card/assets/hero/poster-desktop-ae.jpg",
-    "videoMobile": "/card/assets/hero/hero-mobile-ae.mp4",
-    "videoDesktop": "/card/assets/hero/hero-desktop-ae.mp4"
+    "posterMobile": "/card/assets/hero/poster-mobile-ae-r2.jpg",
+    "posterDesktop": "/card/assets/hero/poster-desktop-ae-r2.jpg",
+    "videoMobile": "/card/assets/hero/hero-mobile-ae-r2.mp4",
+    "videoDesktop": "/card/assets/hero/hero-desktop-ae-r2.mp4"
   },
   "services": [
     {

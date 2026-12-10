@@ -1,0 +1,24 @@
+{
+  "mobile": {
+    "duration": 18,
+    "frames": 432,
+    "fps": 24,
+    "width": 720,
+    "height": 1280,
+    "audio": false,
+    "bytes": 2809898,
+    "blackFrames": [],
+    "loopMeanAbsoluteError": 1.3101
+  },
+  "desktop": {
+    "duration": 18,
+    "frames": 432,
+    "fps": 24,
+    "width": 1280,
+    "height": 720,
+    "audio": false,
+    "bytes": 2862827,
+    "blackFrames": [],
+    "loopMeanAbsoluteError": 1.2735
+  }
+}
