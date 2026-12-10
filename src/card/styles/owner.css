@@ -7,3 +7,5 @@
 @media(min-width:768px){.upcoming-row{grid-template-columns:180px 1fr auto;align-items:center;gap:35px}.engagement-row{grid-template-columns:1fr 1fr}.engagement-row strong{font-size:17px}.engagement-row span{font-size:14px}}
 
 .wellness-image .wellness-media-logo{filter:none;transform:none;z-index:2;background:#ffffffd9;padding:8px 12px;width:160px;left:16px;top:16px}.wellness-image .wellness-media-image{object-position:50% 50%}
+
+.events-status{font-size:13px;line-height:1.9;color:#657386;margin-top:20px}.events-status:empty{display:none}

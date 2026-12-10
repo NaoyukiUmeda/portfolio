@@ -1,0 +1,12 @@
+name = "naoyuki-card-events"
+main = "index.mjs"
+compatibility_date = "2026-12-10"
+
+[vars]
+EVENT_WORKSPACE = "nao"
+ALLOWED_ORIGINS = "https://naoyuki-card-mock.naonet-dorahhe.workers.dev,http://127.0.0.1:4173"
+
+[[d1_databases]]
+binding = "EVENTS_DB"
+database_name = "relation_log_crm"
+database_id = "8005a5cf-7f37-4e61-a180-52c4931802ff"

@@ -398,20 +398,10 @@
       }
     ]
   },
-  "events": [
-    {
-      "id": "experiment-lab-20261227",
-      "title": "実験室飲み会",
-      "startsAt": "2026-12-27T18:00:00+09:00",
-      "location": "LINK（新宿）",
-      "status": "開催予定",
-      "url": "https://line.me/ti/p/J4pQMYIcD2",
-      "cta": "詳細をLINEで聞く"
-    }
-  ],
+  "events": [],
   "eventSource": {
-    "mode": "snapshot",
-    "checkedAt": "2026-12-10",
-    "description": "人脈管理の開催カレンダーで確認した開催予定。自動同期は未接続。"
-  }
+    "mode": "live",
+    "description": "Scheduled social events from Relation Log CRM; refreshed on page open, every 60 seconds while visible, and when returning online."
+  },
+  "eventFeed": "https://naoyuki-card-events.naonet-dorahhe.workers.dev/events"
 }
