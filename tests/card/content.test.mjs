@@ -2,19 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 const api = await import('../../tools/card/content.mjs').catch(() => ({}));
 const render = await import('../../tools/card/render.mjs').catch(() => ({}));
-test('preview keeps missing LINE explicit without inventing a contact', async () => {
+test('preview renders the supplied LINE contact', async () => {
   assert.equal(typeof api.loadContent, 'function');
   const content = await api.loadContent({mode:'preview'});
   assert.equal(content.profile.nameJa, '梅田尚亨');
-  assert.equal(content.contacts.lineUrl, null);
+  assert.equal(content.contacts.lineUrl, 'https://line.me/ti/p/J4pQMYIcD2');
   assert.equal(content.contacts.instagramUrl, 'https://www.instagram.com/nao_thingsinlife/');
   const html = render.renderCard(content);
-  assert.match(html, /LINEは準備中/);
+  assert.equal((html.match(/href="https:\/\/line\.me\/ti\/p\/J4pQMYIcD2"/g) || []).length, 2);
+  assert.doesNotMatch(html, /LINEは準備中/);
   assert.doesNotMatch(html, /href="#"/);
 });
 test('production rejects preview media and missing launch information', async () => {
   assert.equal(typeof api.loadContent, 'function');
   const content = await api.loadContent({mode:'preview'});
+  content.contacts.lineUrl = null;
   const result = api.validateContent(content, {mode:'production'});
   assert.ok(result.errors.some(x => x.includes('LINE')));
   assert.ok(result.errors.some(x => x.includes('仮素材')));
