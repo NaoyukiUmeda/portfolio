@@ -1,0 +1,79 @@
+{
+  "url": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/",
+  "checkedAt": "2026-12-10T07:21:52.137Z",
+  "viewports": [
+    {
+      "width": 320,
+      "overflow": false,
+      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-mobile-ae.mp4",
+      "duration": 18,
+      "videoWidth": 720,
+      "videoHeight": 1280,
+      "muted": true,
+      "loop": true,
+      "name": "梅田尚亨",
+      "nameBounds": {
+        "x": 16,
+        "y": 521.375,
+        "width": 288,
+        "height": 44.84375
+      },
+      "controlHeight": 44,
+      "playPauseAndLoop": true,
+      "events": [
+        "ready"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-mobile-ae.mp4",
+      "duration": 18,
+      "videoWidth": 720,
+      "videoHeight": 1280,
+      "muted": true,
+      "loop": true,
+      "name": "梅田尚亨",
+      "nameBounds": {
+        "x": 20,
+        "y": 482.65625,
+        "width": 350,
+        "height": 48.296875
+      },
+      "controlHeight": 44,
+      "playPauseAndLoop": true,
+      "events": [
+        "ready"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "source": "https://naoyuki-card-mock.naonet-dorahhe.workers.dev/card/assets/hero/hero-desktop-ae.mp4",
+      "duration": 18,
+      "videoWidth": 1280,
+      "videoHeight": 720,
+      "muted": true,
+      "loop": true,
+      "name": "梅田尚亨",
+      "nameBounds": {
+        "x": 72,
+        "y": 362.203125,
+        "width": 1296,
+        "height": 128.796875
+      },
+      "controlHeight": 44,
+      "playPauseAndLoop": true,
+      "events": [
+        "ready"
+      ],
+      "errors": []
+    }
+  ],
+  "reducedMotion": {
+    "paused": true,
+    "source": null
+  }
+}

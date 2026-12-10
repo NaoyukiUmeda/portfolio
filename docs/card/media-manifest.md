@@ -27,3 +27,10 @@
 - Wellness media image and logo copied from the existing GutMedia/ChoMirai public assets: `public/images/chomirai/consultation.webp` (plus a retained brain/gut image) and `public/brand/chomirai/v1/logo-horizontal-no-tagline.svg`. These are media imagery, not a client outcome or a photo of the advisor.
 - The upcoming event list contains a verified snapshot from the CRM calendar; automatic CRM synchronization is not connected.
 - AE script and JPEG sources are prepared. AE execution/rendering remains unverified because the app startup approval timed out. Existing hero MP4 files have not been replaced with an unverified render.
+
+## AE production completed — 2026-12-10 (supersedes the earlier unverified state)
+
+- Both hero videos were produced and rendered in After Effects 2026 through the local Higgsfield use After Effects MCP. AEP and eight file-based source assets are stored under `assets/card/ae/`, excluded from Web deployment.
+- Six supplied photographs and two newly authorized city-video excerpts are used. Provenance, timings, control route and validation are in `ae-showreel.md`.
+- The site uses `hero-mobile-ae.mp4` / `hero-desktop-ae.mp4` and matching AE-derived posters: 18 seconds, 24fps, silent loops.
+- Event synchronization remains live as recorded in `event-sync.md`; this media update does not alter it.
