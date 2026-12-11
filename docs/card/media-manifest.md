@@ -42,3 +42,11 @@
 - New cache-safe media URLs are `hero-mobile-ae-r2.mp4` / `hero-desktop-ae-r2.mp4` and `poster-*-ae-r2.jpg`.
 - The editable AEP retains the previous version; current masters are in `04_PHOTO_R2_MASTER`. All eighteen JPEGs and both MV excerpts are included under `assets/card/ae/source/` and excluded from Web deployment.
 - Native AE editing/rendering used the AE MCP. Final production, recovery and verification details are in `ae-photo-revision.md`.
+
+## Talent and work consultation
+
+- The owner confirmed handling freelance engineers as well as HR and administrative roles, and asked for a heading that does not limit the activity to engineering.
+- Added a separate `TALENT / 人材・仕事の相談` section with the supplied role examples and the existing LINE contact. Profile text, the service navigation and activity list link to this section.
+- The service navigation displays four entries in two columns on mobile and one row on desktop, using the existing visual style.
+- Existing AE hero media, event synchronization and original portfolio files are unchanged.
+- Published as Cloudflare version `8d8b05ff-b7a2-4756-be2b-ef24dd96a033`; the pre-change version is `d0366c11-2b67-4e1c-8bdc-48acf635e343`. The deployment changed only the card HTML and CSS. Existing 27 tests passed; navigation, LINE destination and layout were verified at 320, 390, 768 and 1440 pixels (`artifacts/talent-service/`).

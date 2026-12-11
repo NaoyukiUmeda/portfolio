@@ -16,7 +16,7 @@
 .intro-row:nth-child(3) .intro-word{color:var(--intro-accent)}
 .intro-footer{display:flex;flex-direction:column;gap:19px;margin-top:29px}
 .intro-footer-copy{font-size:10px;line-height:1.9;color:var(--intro-muted);letter-spacing:.03em}
-.intro-navigation{display:flex;align-items:center;gap:0}
+.intro-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:0}
 .intro-navigation a{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;padding:0 11px;border:1px solid var(--intro-rule);margin-right:-1px;font-size:10px;white-space:nowrap;color:var(--intro-ink);transition:background .25s,color .25s}
 .intro-navigation a:nth-child(2){flex:1.6}
 .intro-navigation a:nth-child(3){flex:1.3}
@@ -37,7 +37,7 @@
  .intro-word{font-size:clamp(90px,9.4vw,136px)}
  .intro-caption{grid-column:3;grid-row:1;align-self:end;padding-bottom:8px;margin-top:0;font-size:15px}
  .intro-footer{flex-direction:row;justify-content:space-between;align-items:center;gap:40px;margin-top:36px}
- .intro-footer-copy{font-size:12px}.intro-navigation{width:410px;max-width:65%}
+ .intro-footer-copy{font-size:12px}.intro-navigation{grid-template-columns:1fr 1.35fr 1.6fr 1.35fr;width:600px;max-width:75%}
  .intro-navigation a{font-size:12px;padding:0 17px;min-height:48px}
  .js-scroll-motion .intro{height:155svh;min-height:1050px}
  .js-scroll-motion .intro-panel{padding-top:45px;padding-bottom:52px}

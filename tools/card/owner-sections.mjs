@@ -4,6 +4,13 @@ export function renderDevelopment(c,e) {
  return `<section class="section-wrap service build-service" id="development"><div class="service-heading reveal"><div><p class="section-label">Creative engineering</p><h2 class="build-title display">BUILD &<br>CREATE.</h2><p class="section-jp">${e(d.summary)}</p></div><span class="pill">Web・アプリ開発</span></div><p class="build-lead reveal">${e(d.description)}</p><div class="build-grid">${d.offerings.map((o,i)=>`<article class="build-card reveal"><span class="build-number">0${i+1}</span><h3>${e(o.title)}</h3><p>${e(o.description)}</p></article>`).join('')}</div>${renderEngagements(c,e)}<div class="service-cta reveal"><a class="primary-link" href="${e(c.contacts.lineUrl)}" target="_blank" rel="noopener noreferrer">つくりたいものを相談する <span aria-hidden="true">↗</span></a><p>内容・料金は個別にご相談ください。</p></div></section>`;
 }
 
+export function renderTalent(c,e) {
+ const t=c.talent;
+ if(!t) return '';
+ const summary=t.summary.split('、').map((part,index,parts)=>`<span class="talent-phrase">${e(part)}${index<parts.length-1?'、':''}</span>`).join('');
+ return `<section class="section-wrap service talent-service" id="talent" aria-labelledby="talent-title"><div class="service-heading reveal"><div><p class="section-label">People & work</p><h2 class="section-title display" id="talent-title">${e(t.title)}</h2><p class="section-jp">${e(t.label)}</p></div></div><div class="service-info reveal"><div class="service-copy"><h3>${summary}</h3><p>${e(t.description)}</p><p class="talent-invitation">${e(t.invitation)}</p></div><ul class="offerings" aria-label="扱っている職種の例">${t.fields.map(field=>`<li>${e(field)}</li>`).join('')}</ul></div><div class="service-cta reveal"><a class="primary-link" href="${e(c.contacts.lineUrl)}" target="_blank" rel="noopener noreferrer">${e(t.cta)} <span aria-hidden="true">↗</span></a></div></section>`;
+}
+
 export function renderStory(c,e) {
  if(!c.photos) return '';
  return `<section class="origin section-wrap" id="story"><figure class="origin-visual reveal image-reveal"><img src="/card/assets/photos/live.webp" alt="ステージ側から見たライブの演奏と客席" loading="lazy" width="1800" height="1200"><figcaption>MUSIC / THE STARTING POINT</figcaption></figure><div class="origin-copy reveal"><p class="section-label">Where it all began</p><h2>原点は、<br>心が動く瞬間。</h2><p>音楽とバンド活動を通じて、福井テレビや音楽フェス「ミリオンロック」への出演も経験しました。</p><p>自分たちの演奏で、目の前の人の感情が動く。その瞬間を見ることが、何よりうれしかった。</p><p>「明日も頑張ろう」と思えるきっかけをつくりたい。写真も、映像も、サービスづくりも。その思いを大切にしています。</p></div></section>`;
