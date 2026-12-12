@@ -50,3 +50,8 @@
 - The service navigation displays four entries in two columns on mobile and one row on desktop, using the existing visual style.
 - Existing AE hero media, event synchronization and original portfolio files are unchanged.
 - Published as Cloudflare version `8d8b05ff-b7a2-4756-be2b-ef24dd96a033`; the pre-change version is `d0366c11-2b67-4e1c-8bdc-48acf635e343`. The deployment changed only the card HTML and CSS. Existing 27 tests passed; navigation, LINE destination and layout were verified at 320, 390, 768 and 1440 pixels (`artifacts/talent-service/`).
+
+## Career copy revision — 2026-12-12
+
+- Reframed the section as `CAREER / 仕事の相談・収入アップ` at the owner's request. The headline and contact CTA address people seeking suitable work or higher income, retaining freelance engineering, HR and administrative role examples. Profile, navigation and activity-list wording are consistent.
+- Published Cloudflare version `57115f63-737d-4469-bc1b-dbc70d4ea541`; only `/card/index.html` changed. All 27 existing tests passed. Navigation, LINE destination, section anchors and overflow were checked at 320, 390, 768 and 1440 pixels (`artifacts/career-copy/local/`).
